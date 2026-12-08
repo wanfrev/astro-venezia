@@ -1,0 +1,41 @@
+---
+import AwardsStrip from '@components/sections/AwardsStrip.astro';
+import EditorialIntro from '@components/sections/EditorialIntro.astro';
+import EditorialTicker from '@components/sections/EditorialTicker.astro';
+import HeroCarousel from '@components/sections/HeroCarousel.astro';
+import NewsletterBanner from '@components/sections/NewsletterBanner.astro';
+import OverlayBanner from '@components/sections/OverlayBanner.astro';
+import PromoModal from '@components/sections/PromoModal.astro';
+import SocialConnect from '@components/sections/SocialConnect.astro';
+import SplitFeature from '@components/sections/SplitFeature.astro';
+import YelpReviewsSection from '@components/sections/YelpReviewsSection.astro';
+import { homeData } from '@data/home';
+import { siteConfig } from '@data/site';
+import { yelpConfig } from '@data/yelp';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <HeroCarousel data={homeData.hero} />
+  <EditorialTicker data={homeData.ticker} />
+  <EditorialIntro data={homeData.intro} />
+  <SplitFeature data={homeData.privateDining} />
+  <SplitFeature data={homeData.menus} />
+  <OverlayBanner data={homeData.orderOnline} />
+  <AwardsStrip data={homeData.awards} />
+  <YelpReviewsSection yelp={yelpConfig} />
+  <SocialConnect
+    data={homeData.socialConnect}
+    socials={siteConfig.socials}
+    ariaLabel={siteConfig.a11y.socialNavLabel}
+  />
+  <NewsletterBanner data={homeData.newsletter} />
+
+  <PromoModal
+    slot="modals"
+    data={homeData.promoModal}
+    brandName={siteConfig.brand.name}
+    brandSubtitle={siteConfig.brand.subtitle}
+    closeLabel={siteConfig.a11y.closeModalLabel}
+  />
+</BaseLayout>

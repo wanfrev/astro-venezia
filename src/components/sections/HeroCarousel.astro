@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@components/ui/Button.astro';
+import Container from '@components/ui/Container.astro';
+import HeroControls from '@components/ui/HeroControls.astro';
+import type { HeroCarouselData } from '@data/types';
+
+interface Props {
+  data: HeroCarouselData;
+}
+
+const { data } = Astro.props;
+const initialCounter = `01 / ${String(data.slides.length).padStart(2, '0')}`;
+---
+
+<section
+  aria-roledescription="carousel"
+  aria-label={data.regionLabel}
+  data-hero-carousel
+  data-pause-label={data.pauseLabel}
+  data-play-label={data.playLabel}
+  class="relative w-full overflow-hidden bg-surface-dark text-ink-inverse"
+>
+  <div class="relative min-h-hero lg:min-h-hero-lg w-full flex items-end">
+    {
+      data.slides.map((slide, index) => (
+        <div
+          data-hero-slide
+          aria-hidden={index !== 0 ? 'true' : 'false'}
+          class:list={[
+            'absolute inset-0 overflow-hidden transition-opacity duration-1000',
+            index === 0
+              ? 'opacity-100 z-10 hero-slide-active'
+              : 'opacity-0 z-0 pointer-events-none',
+          ]}
+        >
+          <Image
+            src={slide.image}
+            alt={slide.alt}
+            widths={[768, 1280, 1920]}
+            sizes="100vw"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : 'auto'}
+            class="hero-slide-media h-full w-full object-cover object-center"
+          />
+        </div>
+      ))
+    }
+
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 z-20 bg-gradient-to-t from-surface-dark/90 via-surface-dark/45 to-surface-dark/25"
+    />
+
+    <Container size="wide" class="relative z-30 pb-10 pt-24 sm:pb-14">
+      <div class="max-w-2xl">
+        <p class="hero-cascade-1 font-sans text-xs font-medium uppercase tracking-widest text-brand-crimson">
+          {data.eyebrow}
+        </p>
+
+        <h1 class="hero-cascade-2 mt-4 font-script italic font-normal text-5xl sm:text-6xl lg:text-7xl leading-none tracking-tight text-ink-inverse">
+          {data.headline}
+        </h1>
+
+        <p class="hero-cascade-3 mt-5 max-w-xl text-lg sm:text-xl leading-relaxed text-ink-inverse/90">
+          {data.subheadline}
+        </p>
+
+        <div class="hero-cascade-4 mt-8 flex flex-wrap items-center gap-4">
+          {
+            data.actions.map((action) => (
+              <Button
+                href={action.href}
+                external={action.external}
+                modalTarget={action.modalTarget}
+                variant={action.variant ?? 'primary'}
+                size="lg"
+              >
+                {action.label}
+              </Button>
+            ))
+          }
+        </div>
+      </div>
+
+      <HeroControls
+        initialCounter={initialCounter}
+        prevLabel={data.prevLabel}
+        nextLabel={data.nextLabel}
+        pauseLabel={data.pauseLabel}
+      />
+    </Container>
+  </div>
+</section>
+
+<script>
+  import { initHeroCarousels } from '@lib/heroCarousel';
+  document.addEventListener('astro:page-load', initHeroCarousels);
+</script>

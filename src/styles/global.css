@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic Colors — Osteria Contemporánea (Travertine, Terracotta & Deep Olive) */
+  --color-surface: #f6f1e8;
+  --color-surface-elevated: #ede5d8;
+  --color-surface-accent: #2f3e2e;
+  --color-surface-dark: #1c1714;
+
+  --color-ink: #211c18;
+  --color-ink-muted: #635950;
+  --color-ink-inverse: #f8f4ed;
+
+  --color-brand-primary: #9e472c;
+  --color-brand-primary-hover: #823720;
+  --color-brand-secondary: #2f3e2e;
+  --color-brand-secondary-hover: #222e21;
+  --color-brand-crimson: #c27d56;
+  --color-yelp: #d32323;
+
+  --color-border: #dfd5c5;
+  --color-border-strong: #bfb29e;
+
+  /* Typography — High-Contrast Editorial Serif + Modern Humanist Sans */
+  --font-script: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+
+  /* Containers */
+  --container-prose: 48rem;
+  --container-site: 75rem;
+  --container-wide: 90rem;
+
+  /* Section Spacing */
+  --spacing-section-sm: 4rem;
+  --spacing-section-md: 5.5rem;
+  --spacing-section-lg: 7.5rem;
+  --spacing-hero: 38rem;
+  --spacing-hero-lg: 48rem;
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 0.375rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-header: 0 10px 30px -12px rgb(28 23 20 / 0.14);
+  --shadow-card: 0 16px 38px -18px rgb(28 23 20 / 0.14);
+  --shadow-modal: 0 32px 64px -16px rgb(28 23 20 / 0.45);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  main {
+    flex: 1 0 auto;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-primary);
+    color: var(--color-ink-inverse);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Native <dialog> modal backdrop & entrance */
+dialog.site-modal::backdrop {
+  background-color: rgb(28 23 20 / 0.78);
+  backdrop-filter: blur(6px);
+}
+
+dialog.site-modal[open] {
+  animation: modalReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hero Ken Burns cinematic drift & kinetic cascade */
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.hero-slide-active .hero-slide-media {
+  animation: kenBurns 11s ease-out forwards;
+}
+
+@keyframes heroCascade {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-cascade-1 {
+  animation: heroCascade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-cascade-2 {
+  animation: heroCascade 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.hero-cascade-3 {
+  animation: heroCascade 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+.hero-cascade-4 {
+  animation: heroCascade 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+}
+
+/* Signature Editorial Marquee */
+@keyframes editorialMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.editorial-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: editorialMarquee 34s linear infinite;
+}
+
+.editorial-marquee:hover .editorial-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Architectural nav link underline glide */
+.nav-link-editorial {
+  position: relative;
+}
+
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-brand-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-editorial:hover::after,
+.nav-link-editorial[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Editorial scroll-reveal with staggered child choreography */
+.revealable {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealable.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealed .reveal-stagger > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.revealed .reveal-stagger > *:nth-child(2) { transition-delay: 90ms; }
+.revealed .reveal-stagger > *:nth-child(3) { transition-delay: 180ms; }
+.revealed .reveal-stagger > *:nth-child(4) { transition-delay: 270ms; }
+.revealed .reveal-stagger > *:nth-child(5) { transition-delay: 360ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-slide-active .hero-slide-media,
+  .hero-cascade-1,
+  .hero-cascade-2,
+  .hero-cascade-3,
+  .hero-cascade-4,
+  .editorial-marquee-track,
+  dialog.site-modal[open] {
+    animation: none;
+  }
+
+  .revealable,
+  .reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

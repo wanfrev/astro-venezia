@@ -1,0 +1,117 @@
+---
+import Button from '@components/ui/Button.astro';
+import Container from '@components/ui/Container.astro';
+import SocialIcons from '@components/ui/SocialIcons.astro';
+import { navigationConfig } from '@data/navigation';
+import { siteConfig } from '@data/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  class:list={[
+    'bg-surface-dark pb-20 lg:pb-0 text-ink-inverse',
+    className,
+  ]}
+>
+  <Container size="wide">
+    <div class="grid grid-cols-1 gap-10 py-section-sm md:grid-cols-2 lg:grid-cols-4">
+      <div class="space-y-4">
+        <p class="font-script text-4xl italic leading-none text-ink-inverse">
+          {siteConfig.brand.name}
+        </p>
+        <p class="font-sans text-xs uppercase tracking-widest text-brand-crimson">
+          {siteConfig.brand.subtitle}
+        </p>
+        <p class="text-base leading-relaxed text-ink-inverse/75">
+          {siteConfig.footer.editorialNote}
+        </p>
+        <SocialIcons
+          links={siteConfig.socials}
+          ariaLabel={siteConfig.a11y.socialNavLabel}
+          size="sm"
+          class="pt-2"
+        />
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-brand-crimson">
+          {siteConfig.footer.visitLabel}
+        </p>
+        <p class="pt-1 text-base text-ink-inverse/90">{siteConfig.contact.street}</p>
+        <p class="text-base text-ink-inverse/90">{siteConfig.contact.cityStateZip}</p>
+        <p class="pt-2">
+          <a href={siteConfig.contact.phoneHref} class="text-base text-ink-inverse hover:text-brand-crimson transition-colors">
+            {siteConfig.contact.phoneDisplay}
+          </a>
+        </p>
+        <p>
+          <a href={`mailto:${siteConfig.contact.email}`} class="text-sm text-ink-inverse/75 hover:text-ink-inverse transition-colors">
+            {siteConfig.contact.email}
+          </a>
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-brand-crimson">
+          {siteConfig.footer.hoursLabel}
+        </p>
+        <dl class="space-y-2 pt-1 text-sm text-ink-inverse/80">
+          {
+            siteConfig.contact.hours.map((entry) => (
+              <div>
+                <dt class="font-medium text-ink-inverse">{entry.days}</dt>
+                <dd>{entry.hours}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="space-y-4">
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-brand-crimson">
+          {siteConfig.footer.exploreLabel}
+        </p>
+        <nav aria-label={siteConfig.a11y.footerNavLabel}>
+          <ul class="space-y-2">
+            {
+              navigationConfig.footerLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    class="font-sans text-xs font-medium uppercase tracking-widest text-ink-inverse/85 hover:text-brand-crimson transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="pt-2">
+          <Button
+            href={siteConfig.footer.newsletterCta.href}
+            external={siteConfig.footer.newsletterCta.external}
+            modalTarget={siteConfig.footer.newsletterCta.modalTarget}
+            variant={siteConfig.footer.newsletterCta.variant}
+            size="sm"
+          >
+            {siteConfig.footer.newsletterCta.label}
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-ink-inverse/15 py-5 text-center font-sans text-xs tracking-wider text-ink-inverse/60">
+      &copy; {currentYear} {siteConfig.footer.copyrightText}
+    </div>
+  </Container>
+</footer>

@@ -1,0 +1,93 @@
+---
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import type { MenuShowcaseLabels } from '@data/types';
+
+export interface ShowcaseInitialDish {
+  name: string;
+  price: string;
+  category: string;
+  region: string;
+  story: string;
+  pairing: string;
+  intensity: number;
+  imageSrc: string;
+  imageAlt: string;
+  tagLabels: string[];
+}
+
+interface Props {
+  labels: MenuShowcaseLabels;
+  initial: ShowcaseInitialDish;
+}
+
+const { labels, initial } = Astro.props;
+const bars = [1, 2, 3, 4, 5];
+---
+
+<aside data-showcase-backdrop aria-label={labels.eyebrow} class="order-first lg:order-last lg:col-span-5 lg:sticky lg:top-28">
+  <div data-showcase-card class="relative w-full max-w-lg mx-auto overflow-hidden rounded-sm border border-border bg-surface-elevated shadow-card">
+    <button
+      type="button"
+      data-showcase-close
+      aria-label={labels.closePreviewLabel}
+      class="hidden absolute top-3 right-3 z-20 h-9 w-9 items-center justify-center rounded-full bg-surface-dark/80 text-lg leading-none text-ink-inverse cursor-pointer"
+    >&times;</button>
+
+    <div class="relative aspect-4/3 w-full overflow-hidden bg-surface-dark">
+      <img
+        data-showcase-img
+        src={initial.imageSrc}
+        alt={initial.imageAlt}
+        class="h-full w-full object-cover object-center transition-all duration-500 ease-out"
+      />
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-surface-dark/70 via-transparent to-transparent" />
+      <span
+        data-showcase-region
+        class="absolute bottom-3 left-3 rounded-full bg-surface-dark/80 px-3 py-1 font-sans text-xs font-medium uppercase tracking-widest text-ink-inverse backdrop-blur-xs"
+      >{initial.region}</span>
+    </div>
+
+    <div class="p-6 sm:p-7 space-y-4">
+      <div>
+        <div class="flex items-center justify-between gap-3">
+          <p data-showcase-category class="font-sans text-xs font-medium uppercase tracking-widest text-brand-primary">{initial.category}</p>
+          <span data-showcase-price class="font-sans text-sm font-semibold tracking-wider text-ink">{initial.price}</span>
+        </div>
+        <h3 data-showcase-name class="mt-1.5 font-script italic text-3xl sm:text-4xl leading-tight text-ink">{initial.name}</h3>
+      </div>
+
+      <div>
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-ink-muted">{labels.storyLabel}</p>
+        <p data-showcase-story class="mt-1 text-base leading-relaxed text-ink">{initial.story}</p>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 border-y border-border py-3">
+        <span class="font-sans text-xs font-medium uppercase tracking-widest text-ink-muted">{labels.intensityLabel}</span>
+        <div data-showcase-intensity class="flex items-center gap-1.5" aria-label={`${initial.intensity} / 5`}>
+          {
+            bars.map((level) => (
+              <span
+                data-intensity-bar={level}
+                class:list={['h-2 w-5 rounded-full transition-colors duration-300', level <= initial.intensity ? 'bg-brand-primary' : 'bg-border-strong']}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <div data-showcase-pairing-box class="rounded-sm border-l-2 border-brand-primary bg-surface px-4 py-3">
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-brand-primary">{labels.pairingLabel}</p>
+        <p data-showcase-pairing class="mt-1 font-serif text-base italic text-ink">{initial.pairing}</p>
+      </div>
+
+      <div data-showcase-tags class="flex flex-wrap gap-1.5">
+        {initial.tagLabels.map((label) => <Badge variant="neutral">{label}</Badge>)}
+      </div>
+
+      <div class="pt-1">
+        <Button modalTarget="reservations" variant="primary" size="sm" fullWidth>{labels.reserveCtaLabel}</Button>
+      </div>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,14 @@
+---
+import AwardsStrip from '@components/sections/AwardsStrip.astro';
+import EditorialGridSection from '@components/sections/EditorialGridSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import { homeData } from '@data/home';
+import { pressPageData } from '@data/pages';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pressPageData.header.title} description={pressPageData.header.subtitle}>
+  <PageHeader data={pressPageData.header} />
+  <EditorialGridSection data={pressPageData.mentions} />
+  <AwardsStrip data={homeData.awards} />
+</BaseLayout>

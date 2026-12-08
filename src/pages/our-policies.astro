@@ -1,0 +1,11 @@
+---
+import EditorialGridSection from '@components/sections/EditorialGridSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import { policiesPageData } from '@data/pages';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={policiesPageData.header.title} description={policiesPageData.header.subtitle}>
+  <PageHeader data={policiesPageData.header} />
+  <EditorialGridSection data={policiesPageData.policies} />
+</BaseLayout>

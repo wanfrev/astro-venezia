@@ -1,0 +1,32 @@
+---
+interface Props {
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p';
+  variant?: 'script' | 'display' | 'section' | 'eyebrow';
+  align?: 'left' | 'center' | 'right';
+  class?: string;
+}
+
+const {
+  as: Tag = 'h2',
+  variant = 'display',
+  align = 'left',
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  script: 'font-script italic font-normal text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight',
+  display: 'font-script font-medium text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight',
+  section: 'font-script font-semibold text-2xl sm:text-3xl leading-snug',
+  eyebrow: 'font-sans font-medium uppercase text-xs tracking-widest',
+};
+
+const alignClasses: Record<NonNullable<Props['align']>, string> = {
+  left: 'text-left',
+  center: 'text-center',
+  right: 'text-right',
+};
+---
+
+<Tag class:list={[variantClasses[variant], alignClasses[align], className]}>
+  <slot />
+</Tag>

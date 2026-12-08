@@ -1,0 +1,112 @@
+---
+import Container from '@components/ui/Container.astro';
+import DishShowcasePanel from '@components/ui/DishShowcasePanel.astro';
+import Heading from '@components/ui/Heading.astro';
+import MenuDishItem from '@components/ui/MenuDishItem.astro';
+import Section from '@components/ui/Section.astro';
+import type { MenuPageData } from '@data/types';
+import { dishMediaKey, resolveMenuMedia } from '@lib/menuMedia';
+
+interface Props {
+  data: MenuPageData;
+}
+
+const { data } = Astro.props;
+const { mediaMap, initialDish } = await resolveMenuMedia(data);
+---
+
+<Section surface="surface" spacing="md">
+  <Container size="wide">
+    <div data-menu-root>
+      <div role="tablist" class="flex flex-wrap items-center justify-center gap-3">
+        {
+          data.tabs.map((tab, index) => (
+            <button
+              type="button"
+              role="tab"
+              data-menu-tab={tab.id}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              class:list={[
+                'rounded-sm px-6 py-3 border font-sans text-xs font-medium uppercase tracking-widest transition-colors cursor-pointer',
+                index === 0
+                  ? 'bg-brand-primary text-ink-inverse border-brand-primary'
+                  : 'bg-surface text-ink border-border-strong hover:border-brand-primary',
+              ]}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div aria-label={data.filterLabel} class="mt-5 flex flex-wrap items-center justify-center gap-2">
+        {
+          data.filters.map((filter, index) => (
+            <button
+              type="button"
+              data-menu-filter={filter.id}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              class:list={[
+                'rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium uppercase tracking-wider transition-colors cursor-pointer',
+                index === 0
+                  ? 'bg-brand-secondary text-ink-inverse border-brand-secondary'
+                  : 'bg-surface-elevated text-ink-muted border-border hover:border-border-strong',
+              ]}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="mt-5 text-center font-serif text-base italic text-ink-muted">{data.showcase.hint}</p>
+
+      <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-7">
+          {
+            data.tabs.map((tab, tabIdx) => (
+              <div role="tabpanel" data-menu-panel={tab.id} class:list={[tabIdx !== 0 && 'hidden']}>
+                {tab.subtitle && <p class="mb-8 font-serif text-lg italic text-ink-muted">{tab.subtitle}</p>}
+                <div class="space-y-10">
+                  {tab.categories.map((category, catIdx) => (
+                    <div data-menu-category>
+                      <div class="border-b border-border pb-3">
+                        <Heading as="h2" variant="display" class="text-brand-primary">{category.title}</Heading>
+                        {category.note && <p class="mt-1 font-serif text-base italic text-ink-muted">{category.note}</p>}
+                      </div>
+                      <ul class="mt-4 space-y-2">
+                        {category.items.map((item, itemIdx) => {
+                          const media = mediaMap.get(dishMediaKey(tab.id, category, item)) ?? { src: '', alt: item.name };
+                          return (
+                            <MenuDishItem
+                              item={item}
+                              categoryTitle={category.title}
+                              dietaryLabels={data.dietaryLabels}
+                              imageSrc={media.src}
+                              imageAlt={media.alt}
+                              previewBadgeLabel={data.showcase.previewBadgeLabel}
+                              isInitialActive={tabIdx === 0 && catIdx === 0 && itemIdx === 0}
+                            />
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <p data-menu-empty class="hidden py-12 text-center font-serif text-lg italic text-ink-muted">{data.emptyFilterMessage}</p>
+              </div>
+            ))
+          }
+        </div>
+        <DishShowcasePanel labels={data.showcase} initial={initialDish} />
+      </div>
+
+      <p class="mt-12 border-t border-border pt-6 text-center font-serif text-base italic text-ink-muted">{data.footerNote}</p>
+    </div>
+  </Container>
+</Section>
+
+<script>
+  import { initMenuTabs } from '@lib/menuTabs';
+  document.addEventListener('astro:page-load', initMenuTabs);
+</script>

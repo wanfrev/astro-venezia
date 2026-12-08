@@ -1,0 +1,102 @@
+---
+import Button from '@components/ui/Button.astro';
+import Heading from '@components/ui/Heading.astro';
+import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
+import Modal from '@components/ui/Modal.astro';
+import type { ReservationModalData, YelpConfig } from '@data/types';
+
+interface Props {
+  data: ReservationModalData;
+  yelp: YelpConfig;
+  closeLabel: string;
+}
+
+const { data, yelp, closeLabel } = Astro.props;
+const useYelpIframe =
+  yelp.configured &&
+  yelp.reservations.mode === 'yelp-guest-manager' &&
+  yelp.reservations.embedIframeUrl.trim().length > 0;
+---
+
+<Modal id="modal-reservations" title={data.title} closeLabel={closeLabel} theme="dark">
+  <div class="text-center">
+    <Heading as="h2" variant="script" align="center" class="text-ink-inverse">
+      {data.title}
+    </Heading>
+    <p class="mt-2 text-base text-ink-inverse/80">{data.subtitle}</p>
+    <ItalianAccentBar variant="compact" class="mt-5" />
+  </div>
+
+  {
+    useYelpIframe ? (
+      <div class="mt-6 overflow-hidden rounded-sm bg-surface">
+        <iframe src={yelp.reservations.embedIframeUrl} title={data.title} loading="lazy" class="h-112 w-full border-0" />
+      </div>
+    ) : (
+      <form data-reservation-form class="mt-8 space-y-5">
+        <div>
+          <label for="res-party" class="block font-serif text-sm italic text-ink-inverse/85">
+            {data.partySizeLabel}
+          </label>
+          <select id="res-party" name="partySize" required class="mt-1.5 w-full rounded-sm border border-border-strong bg-surface px-4 py-2.5 font-sans text-sm text-ink">
+            {data.partySizes.map((size) => <option value={size}>{size}</option>)}
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="res-date" class="block font-serif text-sm italic text-ink-inverse/85">
+              {data.dateLabel}
+            </label>
+            <input id="res-date" name="date" type="date" required class="mt-1.5 w-full rounded-sm border border-border-strong bg-surface px-4 py-2.5 font-sans text-sm text-ink" />
+          </div>
+
+          <div>
+            <label for="res-time" class="block font-serif text-sm italic text-ink-inverse/85">
+              {data.timeLabel}
+            </label>
+            <select id="res-time" name="time" required class="mt-1.5 w-full rounded-sm border border-border-strong bg-surface px-4 py-2.5 font-sans text-sm text-ink">
+              {data.timeSlots.map((slot) => <option value={slot}>{slot}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+          <Button type="submit" variant="primary" fullWidth>
+            {data.submitLabel}
+          </Button>
+          {yelp.configured && (
+            <Button href={yelp.reservations.bookingUrl} external variant="secondary" fullWidth>
+              {yelp.reservations.ctaLabel}
+            </Button>
+          )}
+        </div>
+
+        <p data-reservation-feedback class="hidden rounded-sm border border-brand-secondary p-3 text-center font-sans text-xs tracking-wider text-ink-inverse">
+          {data.successMessage}
+        </p>
+
+        <p class="text-center font-sans text-xs text-ink-inverse/65">{data.disclaimer}</p>
+      </form>
+    )
+  }
+</Modal>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector<HTMLFormElement>('[data-reservation-form]');
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+    const feedback = form.querySelector<HTMLElement>('[data-reservation-feedback]');
+    const dateInput = form.querySelector<HTMLInputElement>('#res-date');
+    if (dateInput && !dateInput.value) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+      dateInput.value = today;
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      feedback?.classList.remove('hidden');
+    });
+  });
+</script>

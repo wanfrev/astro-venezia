@@ -1,0 +1,77 @@
+---
+import type { ButtonSize, ButtonVariant } from '@data/types';
+
+interface Props {
+  href?: string;
+  external?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  modalTarget?: 'reservations' | 'newsletter' | 'promo';
+  fullWidth?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  href,
+  external = false,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  modalTarget,
+  fullWidth = false,
+  ariaLabel,
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<ButtonVariant, string> = {
+  primary:
+    'bg-brand-primary text-ink-inverse border border-brand-primary hover:bg-brand-primary-hover hover:border-brand-primary-hover hover:-translate-y-0.5',
+  secondary:
+    'bg-brand-secondary text-ink-inverse border border-brand-secondary hover:bg-brand-secondary-hover hover:border-brand-secondary-hover hover:-translate-y-0.5',
+  outline:
+    'bg-transparent text-ink border border-border-strong hover:bg-brand-secondary hover:text-ink-inverse hover:border-brand-secondary hover:-translate-y-0.5',
+  inverse:
+    'bg-surface text-ink border border-surface hover:bg-surface-elevated hover:-translate-y-0.5',
+  ghost:
+    'bg-transparent text-ink border border-transparent hover:text-brand-primary',
+};
+
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: 'px-4 py-2 text-xs tracking-widest',
+  md: 'px-6 py-3 text-xs tracking-widest',
+  lg: 'px-8 py-3.5 text-xs tracking-widest',
+};
+
+const baseClasses = [
+  'inline-flex items-center justify-center gap-2 font-sans font-medium uppercase rounded-sm transition-all duration-300 cursor-pointer whitespace-nowrap',
+  variantClasses[variant],
+  sizeClasses[size],
+  fullWidth && 'w-full',
+  className,
+];
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      aria-label={ariaLabel}
+      class:list={baseClasses}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      type={type}
+      data-modal-open={modalTarget}
+      aria-label={ariaLabel}
+      class:list={baseClasses}
+    >
+      <slot />
+    </button>
+  )
+}

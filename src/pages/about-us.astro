@@ -1,0 +1,16 @@
+---
+import AwardsStrip from '@components/sections/AwardsStrip.astro';
+import EditorialGridSection from '@components/sections/EditorialGridSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import SplitFeature from '@components/sections/SplitFeature.astro';
+import { homeData } from '@data/home';
+import { aboutPageData } from '@data/pages';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={aboutPageData.header.title} description={aboutPageData.header.subtitle}>
+  <PageHeader data={aboutPageData.header} />
+  <SplitFeature data={aboutPageData.storyFeature} />
+  <EditorialGridSection data={aboutPageData.pillars} />
+  <AwardsStrip data={homeData.awards} />
+</BaseLayout>

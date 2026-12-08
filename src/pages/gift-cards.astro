@@ -1,0 +1,13 @@
+---
+import EditorialGridSection from '@components/sections/EditorialGridSection.astro';
+import InteractiveFormSection from '@components/sections/InteractiveFormSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import { giftCardsPageData } from '@data/pages';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={giftCardsPageData.header.title} description={giftCardsPageData.header.subtitle}>
+  <PageHeader data={giftCardsPageData.header} />
+  <EditorialGridSection data={giftCardsPageData.overview} />
+  <InteractiveFormSection data={giftCardsPageData.purchaseForm} surface="surface" />
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+import EditorialGridSection from '@components/sections/EditorialGridSection.astro';
+import OverlayBanner from '@components/sections/OverlayBanner.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import { orderOnlinePageData } from '@data/pages';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={orderOnlinePageData.header.title} description={orderOnlinePageData.header.subtitle}>
+  <PageHeader data={orderOnlinePageData.header} />
+  <OverlayBanner data={orderOnlinePageData.banner} />
+  <EditorialGridSection data={orderOnlinePageData.highlights} />
+</BaseLayout>

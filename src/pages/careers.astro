@@ -1,0 +1,13 @@
+---
+import EditorialGridSection from '@components/sections/EditorialGridSection.astro';
+import InteractiveFormSection from '@components/sections/InteractiveFormSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import { careersPageData } from '@data/pages';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={careersPageData.header.title} description={careersPageData.header.subtitle}>
+  <PageHeader data={careersPageData.header} />
+  <EditorialGridSection data={careersPageData.roles} />
+  <InteractiveFormSection data={careersPageData.applicationForm} surface="surface" />
+</BaseLayout>

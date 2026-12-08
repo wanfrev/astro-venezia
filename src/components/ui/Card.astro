@@ -1,0 +1,27 @@
+---
+import type { SurfaceVariant } from '@data/types';
+
+interface Props {
+  surface?: Extract<SurfaceVariant, 'surface' | 'elevated'>;
+  padded?: boolean;
+  class?: string;
+}
+
+const { surface = 'surface', padded = true, class: className = '' } = Astro.props;
+
+const surfaceClasses: Record<NonNullable<Props['surface']>, string> = {
+  surface: 'bg-surface text-ink',
+  elevated: 'bg-surface-elevated text-ink',
+};
+---
+
+<div
+  class:list={[
+    'border border-border rounded-sm shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-border-strong',
+    surfaceClasses[surface],
+    padded && 'p-6 sm:p-8',
+    className,
+  ]}
+>
+  <slot />
+</div>

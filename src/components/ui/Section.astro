@@ -1,0 +1,45 @@
+---
+import type { SectionSpacing, SurfaceVariant } from '@data/types';
+
+interface Props {
+  id?: string;
+  surface?: SurfaceVariant;
+  spacing?: SectionSpacing;
+  reveal?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  surface = 'surface',
+  spacing = 'md',
+  reveal = false,
+  class: className = '',
+} = Astro.props;
+
+const surfaceClasses: Record<SurfaceVariant, string> = {
+  surface: 'bg-surface text-ink',
+  elevated: 'bg-surface-elevated text-ink',
+  accent: 'bg-surface-accent text-ink-inverse',
+  dark: 'bg-surface-dark text-ink-inverse',
+};
+
+const spacingClasses: Record<SectionSpacing, string> = {
+  none: 'py-0',
+  sm: 'py-section-sm',
+  md: 'py-section-md',
+  lg: 'py-section-lg',
+};
+---
+
+<section
+  id={id}
+  class:list={[
+    surfaceClasses[surface],
+    spacingClasses[spacing],
+    reveal && 'revealable',
+    className,
+  ]}
+>
+  <slot />
+</section>

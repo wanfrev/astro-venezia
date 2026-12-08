@@ -1,0 +1,23 @@
+---
+import AwardBadge from '@components/ui/AwardBadge.astro';
+import Container from '@components/ui/Container.astro';
+import Section from '@components/ui/Section.astro';
+import type { AwardsStripData } from '@data/types';
+
+interface Props {
+  data: AwardsStripData;
+}
+
+const { data } = Astro.props;
+---
+
+<Section surface="surface" spacing="sm" reveal>
+  <Container size="site">
+    <div
+      aria-label={data.ariaLabel}
+      class="reveal-stagger grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+    >
+      {data.items.map((award) => <AwardBadge award={award} />)}
+    </div>
+  </Container>
+</Section>

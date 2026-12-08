@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@components/ui/Button.astro';
+import Heading from '@components/ui/Heading.astro';
+import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
+import Modal from '@components/ui/Modal.astro';
+import type { PromoModalData } from '@data/types';
+
+interface Props {
+  data: PromoModalData;
+  brandName: string;
+  brandSubtitle: string;
+  closeLabel: string;
+}
+
+const { data, brandName, brandSubtitle, closeLabel } = Astro.props;
+---
+
+{
+  data.enabled && (
+    <Modal
+      id="modal-promo"
+      title={data.highlight}
+      closeLabel={closeLabel}
+      theme="light"
+      class="text-center"
+    >
+      <div data-promo-root data-storage-key={data.storageKey}>
+        <ItalianAccentBar variant="compact" />
+
+        <p class="mt-5 font-sans text-base font-semibold uppercase tracking-widest text-ink">
+          {brandName}
+        </p>
+        <p class="font-sans text-xs uppercase tracking-widest text-ink-muted">
+          {brandSubtitle}
+        </p>
+
+        <Heading as="p" variant="eyebrow" align="center" class="mt-5 text-brand-primary">
+          {data.eyebrow}
+        </Heading>
+
+        <p class="mt-2 font-serif text-5xl sm:text-6xl font-medium tracking-tight text-brand-primary">
+          {data.highlight}
+        </p>
+
+        <Heading as="p" variant="eyebrow" align="center" class="mt-2 text-brand-primary">
+          {data.subtitle}
+        </Heading>
+
+        <p class="mx-auto mt-4 max-w-md text-lg leading-relaxed text-ink-muted">
+          {data.description}
+        </p>
+
+        {data.image && data.imageAlt && (
+          <div class="mt-6 overflow-hidden rounded-sm border border-border">
+            <Image
+              src={data.image}
+              alt={data.imageAlt}
+              widths={[480, 768]}
+              sizes="(min-width: 640px) 36rem, 90vw"
+              class="h-48 w-full object-cover object-center"
+            />
+          </div>
+        )}
+
+        <div class="mt-6 flex justify-center">
+          <Button
+            href={data.cta.href}
+            external={data.cta.external}
+            variant={data.cta.variant ?? 'primary'}
+          >
+            {data.cta.label}
+          </Button>
+        </div>
+
+        {data.note && (
+          <p class="mt-4 font-serif text-sm italic text-ink-muted">{data.note}</p>
+        )}
+      </div>
+    </Modal>
+  )
+}
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const promoRoot = document.querySelector<HTMLElement>('[data-promo-root]');
+    const dialog = document.getElementById('modal-promo') as HTMLDialogElement | null;
+    if (!promoRoot || !dialog || dialog.dataset.promoBound === 'true') return;
+    dialog.dataset.promoBound = 'true';
+    const key = promoRoot.dataset.storageKey ?? 'promo-dismissed';
+    if (!sessionStorage.getItem(key)) {
+      window.setTimeout(() => {
+        if (!document.querySelector('dialog[open]')) dialog.showModal();
+      }, 1200);
+    }
+    dialog.addEventListener('close', () => sessionStorage.setItem(key, '1'));
+  });
+</script>

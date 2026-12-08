@@ -1,0 +1,37 @@
+---
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
+import Section from '@components/ui/Section.astro';
+import type { PageHeaderData } from '@data/types';
+
+interface Props {
+  data: PageHeaderData;
+}
+
+const { data } = Astro.props;
+---
+
+<Section surface="elevated" spacing="sm" class="border-b border-border">
+  <Container size="prose" class="text-center">
+    {
+      data.eyebrow && (
+        <Heading as="p" variant="eyebrow" align="center" class="mb-2 text-brand-primary">
+          {data.eyebrow}
+        </Heading>
+      )
+    }
+
+    <Heading as="h1" variant="script" align="center" class="text-ink">
+      {data.title}
+    </Heading>
+
+    {
+      data.subtitle && (
+        <p class="mt-3 text-lg leading-relaxed text-ink-muted">{data.subtitle}</p>
+      )
+    }
+
+    <ItalianAccentBar variant="compact" class="mt-6" />
+  </Container>
+</Section>

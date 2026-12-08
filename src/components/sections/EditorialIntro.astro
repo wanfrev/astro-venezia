@@ -1,0 +1,35 @@
+---
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
+import Section from '@components/ui/Section.astro';
+import type { EditorialIntroData } from '@data/types';
+
+interface Props {
+  data: EditorialIntroData;
+}
+
+const { data } = Astro.props;
+---
+
+<Section surface="surface" spacing="lg" reveal>
+  <Container size="prose" class="text-center">
+    <Heading as="p" variant="eyebrow" align="center" class="text-brand-primary">
+      {data.uppercaseSubtitle}
+    </Heading>
+
+    <Heading as="h2" variant="script" align="center" class="mt-4 text-ink">
+      {data.scriptHeading}
+    </Heading>
+
+    <ItalianAccentBar variant="compact" class="mt-6" />
+
+    {
+      data.description && (
+        <p class="mt-6 text-xl leading-relaxed text-ink-muted">
+          {data.description}
+        </p>
+      )
+    }
+  </Container>
+</Section>

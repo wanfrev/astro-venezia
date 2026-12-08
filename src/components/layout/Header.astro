@@ -1,0 +1,79 @@
+---
+import Button from '@components/ui/Button.astro';
+import Container from '@components/ui/Container.astro';
+import HeaderNav from '@components/layout/HeaderNav.astro';
+import MobileMenu from '@components/layout/MobileMenu.astro';
+import { navigationConfig } from '@data/navigation';
+import { siteConfig } from '@data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header
+  data-site-header
+  class="sticky top-0 z-40 border-b border-border/80 bg-surface/98 backdrop-blur-md transition-all duration-300"
+>
+  <Container size="wide">
+    <div class="flex items-center justify-between gap-6 py-4">
+      <a href="/" class="group flex items-center gap-3 text-ink">
+        <span
+          aria-hidden="true"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-primary/40 bg-surface-elevated font-script text-2xl italic text-brand-primary transition-colors duration-300 group-hover:bg-brand-primary group-hover:text-ink-inverse"
+        >
+          {siteConfig.brand.name.charAt(0)}
+        </span>
+        <span class="flex flex-col">
+          <span class="font-script text-2xl sm:text-3xl font-semibold tracking-tight leading-none">
+            {siteConfig.brand.name}
+          </span>
+          <span class="mt-0.5 font-sans text-xs uppercase tracking-widest text-ink-muted">
+            {siteConfig.brand.subtitle}
+          </span>
+        </span>
+      </a>
+
+      <HeaderNav
+        items={navigationConfig.main}
+        currentPath={currentPath}
+        ariaLabel={siteConfig.a11y.primaryNavLabel}
+      />
+
+      <div class="flex items-center gap-3">
+        <div class="hidden lg:block">
+          <Button
+            href={navigationConfig.headerCta.href}
+            external={navigationConfig.headerCta.external}
+            modalTarget={navigationConfig.headerCta.modalTarget}
+            variant={navigationConfig.headerCta.variant}
+            size="sm"
+          >
+            {navigationConfig.headerCta.label}
+          </Button>
+        </div>
+
+        <button
+          type="button"
+          data-mobile-menu-open
+          aria-controls="mobile-menu-dialog"
+          aria-label={siteConfig.a11y.openMenuLabel}
+          class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-border-strong text-ink lg:hidden cursor-pointer"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </Container>
+
+  <MobileMenu
+    items={navigationConfig.main}
+    cta={navigationConfig.headerCta}
+    closeLabel={siteConfig.a11y.closeMenuLabel}
+    navLabel={siteConfig.a11y.mobileNavLabel}
+  />
+</header>

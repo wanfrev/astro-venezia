@@ -1,0 +1,15 @@
+---
+import LocationSection from '@components/sections/LocationSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import YelpReviewsSection from '@components/sections/YelpReviewsSection.astro';
+import { locationPageData } from '@data/pages';
+import { siteConfig } from '@data/site';
+import { yelpConfig } from '@data/yelp';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={locationPageData.header.title} description={locationPageData.header.subtitle}>
+  <PageHeader data={locationPageData.header} />
+  <LocationSection data={locationPageData} contact={siteConfig.contact} yelp={yelpConfig} />
+  <YelpReviewsSection yelp={yelpConfig} />
+</BaseLayout>

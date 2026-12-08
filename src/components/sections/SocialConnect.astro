@@ -1,0 +1,27 @@
+---
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Section from '@components/ui/Section.astro';
+import SocialIcons from '@components/ui/SocialIcons.astro';
+import type { SocialConnectData, SocialLink } from '@data/types';
+
+interface Props {
+  data: SocialConnectData;
+  socials: SocialLink[];
+  ariaLabel: string;
+}
+
+const { data, socials, ariaLabel } = Astro.props;
+---
+
+<Section surface="surface" spacing="sm" reveal>
+  <Container size="prose" class="text-center">
+    <Heading as="h2" variant="display" align="center" class="text-ink">
+      {data.heading}
+    </Heading>
+
+    <div class="mt-6 flex justify-center">
+      <SocialIcons links={socials} ariaLabel={ariaLabel} size="md" />
+    </div>
+  </Container>
+</Section>

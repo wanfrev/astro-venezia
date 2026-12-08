@@ -1,0 +1,38 @@
+---
+import Button from '@components/ui/Button.astro';
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Section from '@components/ui/Section.astro';
+import type { NewsletterBannerData } from '@data/types';
+
+interface Props {
+  data: NewsletterBannerData;
+}
+
+const { data } = Astro.props;
+---
+
+<Section surface="surface" spacing="sm" reveal class="border-t border-border">
+  <Container size="prose" class="text-center">
+    <Heading as="h2" variant="section" align="center" class="text-ink">
+      {data.heading}
+    </Heading>
+
+    {
+      data.subtitle && (
+        <p class="mt-2 text-lg text-ink-muted">{data.subtitle}</p>
+      )
+    }
+
+    <div class="mt-6 flex justify-center">
+      <Button
+        href={data.cta.href}
+        external={data.cta.external}
+        modalTarget={data.cta.modalTarget}
+        variant={data.cta.variant ?? 'secondary'}
+      >
+        {data.cta.label}
+      </Button>
+    </div>
+  </Container>
+</Section>

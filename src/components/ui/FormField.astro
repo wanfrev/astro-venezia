@@ -1,0 +1,45 @@
+---
+import type { FormFieldConfig } from '@data/types';
+
+interface Props {
+  field: FormFieldConfig;
+}
+
+const { field } = Astro.props;
+const inputClasses =
+  'mt-1.5 w-full rounded-sm border border-border-strong bg-surface px-4 py-2.5 font-sans text-sm text-ink';
+---
+
+<div class:list={[!field.halfWidth && 'sm:col-span-2']}>
+  <label for={field.id} class="block font-serif text-sm italic text-ink-muted">
+    {field.label}
+  </label>
+
+  {
+    field.type === 'select' ? (
+      <select id={field.id} name={field.name} required={field.required} class={inputClasses}>
+        {(field.options ?? []).map((opt) => (
+          <option value={opt.value}>{opt.label}</option>
+        ))}
+      </select>
+    ) : field.type === 'textarea' ? (
+      <textarea
+        id={field.id}
+        name={field.name}
+        rows="4"
+        required={field.required}
+        placeholder={field.placeholder}
+        class="mt-1.5 w-full rounded-sm border border-border-strong bg-surface px-4 py-2.5 font-serif text-base text-ink"
+      />
+    ) : (
+      <input
+        id={field.id}
+        name={field.name}
+        type={field.type}
+        required={field.required}
+        placeholder={field.placeholder}
+        class={inputClasses}
+      />
+    )
+  }
+</div>

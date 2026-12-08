@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@components/ui/Button.astro';
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
+import type { OverlayBannerData } from '@data/types';
+
+interface Props {
+  data: OverlayBannerData;
+}
+
+const { data } = Astro.props;
+---
+
+<section class="group revealable relative w-full overflow-hidden bg-surface-dark text-ink-inverse">
+  <Image
+    src={data.image}
+    alt={data.imageAlt}
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+    class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-gradient-to-b from-surface-dark/70 via-surface-dark/65 to-surface-dark/80"
+  />
+
+  <Container size="prose" class="relative z-10 py-section-lg text-center">
+    <ItalianAccentBar variant="compact" class="mb-6" />
+
+    <Heading as="h2" variant="script" align="center" class="text-ink-inverse">
+      {data.heading}
+    </Heading>
+
+    {
+      data.description && (
+        <p class="mt-4 text-lg leading-relaxed text-ink-inverse/90">
+          {data.description}
+        </p>
+      )
+    }
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      {
+        data.actions.map((action) => (
+          <Button
+            href={action.href}
+            external={action.external}
+            modalTarget={action.modalTarget}
+            variant={action.variant ?? 'inverse'}
+          >
+            {action.label}
+          </Button>
+        ))
+      }
+    </div>
+  </Container>
+</section>

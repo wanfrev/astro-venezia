@@ -1,0 +1,73 @@
+---
+import type { NavItem } from '@data/types';
+
+interface Props {
+  items: NavItem[];
+  currentPath: string;
+  ariaLabel: string;
+}
+
+const { items, currentPath, ariaLabel } = Astro.props;
+
+const isActive = (href?: string) => {
+  if (!href) return false;
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+---
+
+<nav aria-label={ariaLabel} class="hidden lg:flex items-center">
+  <ul class="flex items-center gap-5 xl:gap-6">
+    {
+      items.map((item) => (
+        <li class="relative group">
+          {item.children ? (
+            <>
+              <button
+                type="button"
+                aria-haspopup="true"
+                class="nav-link-editorial inline-flex items-center gap-1 py-2 font-sans text-xs font-medium uppercase tracking-widest text-ink transition-colors hover:text-brand-primary cursor-pointer"
+              >
+                <span>{item.label}</span>
+                <svg class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </button>
+              <ul class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 absolute left-0 top-full min-w-52 rounded-sm border border-border bg-surface py-2 shadow-card transition-all duration-200 z-30">
+                {item.children.map((child) => (
+                  <li>
+                    <a
+                      href={child.href}
+                      target={child.external ? '_blank' : undefined}
+                      rel={child.external ? 'noopener noreferrer' : undefined}
+                      class="block px-4 py-2 font-sans text-xs font-medium uppercase tracking-widest text-ink hover:bg-surface-elevated hover:text-brand-primary transition-colors"
+                    >
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <a
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={[
+                'nav-link-editorial inline-block py-2 font-sans text-xs font-medium uppercase tracking-widest transition-colors',
+                isActive(item.href) ? 'text-brand-primary' : 'text-ink hover:text-brand-primary',
+              ]}
+            >
+              {item.label}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>

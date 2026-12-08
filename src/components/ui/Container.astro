@@ -1,0 +1,20 @@
+---
+import type { ContainerSize } from '@data/types';
+
+interface Props {
+  size?: ContainerSize;
+  class?: string;
+}
+
+const { size = 'site', class: className = '' } = Astro.props;
+
+const sizeClasses: Record<ContainerSize, string> = {
+  prose: 'max-w-prose',
+  site: 'max-w-site',
+  wide: 'max-w-wide',
+};
+---
+
+<div class:list={['mx-auto w-full px-5 sm:px-8', sizeClasses[size], className]}>
+  <slot />
+</div>

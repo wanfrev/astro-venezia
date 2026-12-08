@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import EventsGridSection from '@components/sections/EventsGridSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import { eventsPageData } from '@data/pages';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const events = await getCollection('events');
+---
+
+<BaseLayout title={eventsPageData.header.title} description={eventsPageData.header.subtitle}>
+  <PageHeader data={eventsPageData.header} />
+  <EventsGridSection events={events} data={eventsPageData} />
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+interface Props {
+  initialCounter: string;
+  prevLabel: string;
+  nextLabel: string;
+  pauseLabel: string;
+}
+
+const { initialCounter, prevLabel, nextLabel, pauseLabel } = Astro.props;
+---
+
+<div class="mt-12 flex items-center justify-between border-t border-ink-inverse/20 pt-5">
+  <span data-hero-counter class="font-sans text-xs font-medium tracking-widest text-ink-inverse/80">
+    {initialCounter}
+  </span>
+
+  <div class="flex items-center gap-2">
+    <button
+      type="button"
+      data-hero-prev
+      aria-label={prevLabel}
+      class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-inverse/30 bg-surface-dark/40 text-ink-inverse transition-colors hover:bg-brand-primary hover:border-brand-primary cursor-pointer"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      data-hero-next
+      aria-label={nextLabel}
+      class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-inverse/30 bg-surface-dark/40 text-ink-inverse transition-colors hover:bg-brand-primary hover:border-brand-primary cursor-pointer"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      data-hero-toggle
+      aria-pressed="false"
+      aria-label={pauseLabel}
+      class="ml-2 inline-flex items-center rounded-full border border-ink-inverse/30 bg-surface-dark/40 px-3.5 py-2 font-sans text-xs font-medium uppercase tracking-widest text-ink-inverse transition-colors hover:bg-brand-primary hover:border-brand-primary cursor-pointer"
+    >
+      <span data-hero-toggle-text>{pauseLabel}</span>
+    </button>
+  </div>
+</div>

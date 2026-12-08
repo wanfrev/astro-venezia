@@ -1,0 +1,15 @@
+---
+import EditorialGridSection from '@components/sections/EditorialGridSection.astro';
+import InteractiveFormSection from '@components/sections/InteractiveFormSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import SplitFeature from '@components/sections/SplitFeature.astro';
+import { privateDiningPageData } from '@data/pages';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={privateDiningPageData.header.title} description={privateDiningPageData.header.subtitle}>
+  <PageHeader data={privateDiningPageData.header} />
+  <SplitFeature data={privateDiningPageData.feature} />
+  <EditorialGridSection data={privateDiningPageData.spaces} />
+  <InteractiveFormSection data={privateDiningPageData.inquiryForm} surface="elevated" />
+</BaseLayout>

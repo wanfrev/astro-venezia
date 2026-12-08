@@ -1,0 +1,62 @@
+---
+import { siteConfig } from '@data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description = siteConfig.seo.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  noIndex = false,
+} = Astro.props;
+
+const fullTitle = title
+  ? siteConfig.seo.titleTemplate.replace('%s', title)
+  : siteConfig.seo.defaultTitle;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.seo.siteUrl).toString();
+
+const restaurantJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: `${siteConfig.brand.name} ${siteConfig.brand.subtitle}`,
+  description: siteConfig.seo.defaultDescription,
+  url: siteConfig.seo.siteUrl,
+  telephone: siteConfig.contact.phoneDisplay,
+  email: siteConfig.contact.email,
+  priceRange: siteConfig.seo.priceRange,
+  servesCuisine: siteConfig.seo.cuisine,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.contact.street,
+    addressLocality: siteConfig.contact.cityStateZip,
+  },
+  sameAs: siteConfig.socials.map((social) => social.href),
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="canonical" href={canonicalUrl} />
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={siteConfig.seo.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(restaurantJsonLd)} />

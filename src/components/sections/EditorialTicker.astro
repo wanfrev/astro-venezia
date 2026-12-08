@@ -1,0 +1,29 @@
+---
+import type { EditorialTickerData } from '@data/types';
+
+interface Props {
+  data: EditorialTickerData;
+}
+
+const { data } = Astro.props;
+const repeated = [...data.items, ...data.items];
+---
+
+<div
+  aria-label={data.ariaLabel}
+  class="editorial-marquee overflow-hidden border-y border-ink-inverse/15 bg-surface-dark py-4 text-ink-inverse"
+>
+  <ul class="editorial-marquee-track items-center">
+    {
+      repeated.map((item, idx) => (
+        <li
+          aria-hidden={idx >= data.items.length ? 'true' : undefined}
+          class="flex items-center gap-8 px-6 font-sans text-xs font-medium uppercase tracking-widest text-ink-inverse/90 whitespace-nowrap"
+        >
+          <span>{item}</span>
+          <span aria-hidden="true" class="h-1.5 w-1.5 rotate-45 bg-brand-crimson" />
+        </li>
+      ))
+    }
+  </ul>
+</div>

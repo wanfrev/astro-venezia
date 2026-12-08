@@ -1,0 +1,43 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  closeLabel: string;
+  theme?: 'dark' | 'light';
+  class?: string;
+}
+
+const { id, title, closeLabel, theme = 'dark', class: className = '' } = Astro.props;
+
+const themeClasses: Record<NonNullable<Props['theme']>, string> = {
+  dark: 'bg-surface-dark text-ink-inverse border border-border-strong',
+  light: 'bg-surface text-ink border border-border',
+};
+---
+
+<dialog
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class:list={[
+    'site-modal m-auto w-full max-w-prose rounded-sm p-0 shadow-modal',
+    themeClasses[theme],
+    className,
+  ]}
+>
+  <div class="relative p-6 sm:p-10">
+    <button
+      type="button"
+      data-modal-close
+      aria-label={closeLabel}
+      class="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border-strong font-sans text-lg leading-none transition-opacity hover:opacity-75 cursor-pointer"
+    >
+      &times;
+    </button>
+
+    <h2 id={`${id}-title`} class="sr-only">
+      {title}
+    </h2>
+
+    <slot />
+  </div>
+</dialog>

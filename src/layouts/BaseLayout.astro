@@ -1,0 +1,73 @@
+---
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/eb-garamond/500.css';
+import '@styles/global.css';
+
+import { ClientRouter } from 'astro:transitions';
+import Footer from '@components/layout/Footer.astro';
+import GlobalModals from '@components/layout/GlobalModals.astro';
+import Header from '@components/layout/Header.astro';
+import MobileBottomBar from '@components/layout/MobileBottomBar.astro';
+import SeoHead from '@components/layout/SeoHead.astro';
+import { navigationConfig } from '@data/navigation';
+import { siteConfig } from '@data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noIndex?: boolean;
+}
+
+const { title, description, canonicalPath, noIndex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      noIndex={noIndex}
+    />
+    <ClientRouter />
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-brand-primary focus:px-4 focus:py-2 focus:font-sans focus:text-xs focus:uppercase focus:tracking-widest focus:text-ink-inverse"
+    >
+      {siteConfig.a11y.skipToContentLabel}
+    </a>
+
+    <Header currentPath={Astro.url.pathname} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <MobileBottomBar
+      actions={navigationConfig.mobileBarActions}
+      ariaLabel={siteConfig.a11y.mobileNavLabel}
+    />
+
+    <GlobalModals />
+    <slot name="modals" />
+
+    <script>
+      import { initSiteMotion } from '@lib/siteMotion';
+      document.addEventListener('astro:page-load', initSiteMotion);
+    </script>
+  </body>
+</html>

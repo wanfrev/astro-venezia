@@ -1,0 +1,33 @@
+---
+import Button from '@components/ui/Button.astro';
+import type { CtaAction } from '@data/types';
+
+interface Props {
+  actions: CtaAction[];
+  ariaLabel: string;
+}
+
+const { actions, ariaLabel } = Astro.props;
+---
+
+<aside
+  aria-label={ariaLabel}
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur-xs lg:hidden"
+>
+  <div class="grid grid-cols-2 gap-3">
+    {
+      actions.map((action) => (
+        <Button
+          href={action.href}
+          external={action.external}
+          modalTarget={action.modalTarget}
+          variant={action.variant}
+          size="sm"
+          fullWidth
+        >
+          {action.label}
+        </Button>
+      ))
+    }
+  </div>
+</aside>

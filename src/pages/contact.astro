@@ -1,0 +1,15 @@
+---
+import InteractiveFormSection from '@components/sections/InteractiveFormSection.astro';
+import LocationSection from '@components/sections/LocationSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import { contactPageData, locationPageData } from '@data/pages';
+import { siteConfig } from '@data/site';
+import { yelpConfig } from '@data/yelp';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={contactPageData.header.title} description={contactPageData.header.subtitle}>
+  <PageHeader data={contactPageData.header} />
+  <InteractiveFormSection data={contactPageData.contactForm} surface="surface" />
+  <LocationSection data={locationPageData} contact={siteConfig.contact} yelp={yelpConfig} />
+</BaseLayout>

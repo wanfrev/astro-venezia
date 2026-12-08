@@ -1,0 +1,11 @@
+---
+import MenuTabsSection from '@components/sections/MenuTabsSection.astro';
+import PageHeader from '@components/sections/PageHeader.astro';
+import { menusData } from '@data/menus';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={menusData.header.title} description={menusData.header.subtitle}>
+  <PageHeader data={menusData.header} />
+  <MenuTabsSection data={menusData} />
+</BaseLayout>

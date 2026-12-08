@@ -1,0 +1,32 @@
+---
+interface Props {
+  rating: number;
+  label: string;
+  class?: string;
+}
+
+const { rating, label, class: className = '' } = Astro.props;
+const rounded = Math.round(rating);
+const stars = [1, 2, 3, 4, 5];
+---
+
+<div
+  role="img"
+  aria-label={label}
+  class:list={['inline-flex items-center gap-1', className]}
+>
+  {
+    stars.map((index) => (
+      <span
+        class:list={[
+          'inline-flex h-5 w-5 items-center justify-center rounded-sm',
+          index <= rounded ? 'bg-yelp text-ink-inverse' : 'bg-border text-ink-muted',
+        ]}
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 0 0 .95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 0 0-.36 1.12l1.07 3.29c.3.92-.75 1.69-1.54 1.12l-2.8-2.03a1 1 0 0 0-1.18 0l-2.8 2.03c-.79.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 0 0-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 0 0 .95-.69l1.07-3.29Z" />
+        </svg>
+      </span>
+    ))
+  }
+</div>

@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@components/ui/Button.astro';
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Section from '@components/ui/Section.astro';
+import type { SplitFeatureData } from '@data/types';
+
+interface Props {
+  data: SplitFeatureData;
+}
+
+const { data } = Astro.props;
+const isAccent = data.surface === 'accent';
+const mediaFirst = data.mediaPosition === 'left';
+---
+
+<Section id={data.id} surface={isAccent ? 'accent' : 'elevated'} spacing="md" reveal>
+  <Container size="wide">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div
+        class:list={[
+          'group relative overflow-hidden rounded-sm border shadow-card lg:col-span-7',
+          isAccent ? 'border-ink-inverse/20' : 'border-border',
+          mediaFirst ? 'lg:order-1' : 'lg:order-2',
+        ]}
+      >
+        <div class="aspect-4/3 w-full overflow-hidden">
+          <Image
+            src={data.image}
+            alt={data.imageAlt}
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            class="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        </div>
+      </div>
+
+      <div
+        class:list={[
+          'lg:col-span-5',
+          mediaFirst ? 'lg:order-2' : 'lg:order-1',
+        ]}
+      >
+        {
+          data.eyebrow && (
+            <div class="mb-4 flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                class:list={[
+                  'block h-px w-8',
+                  isAccent ? 'bg-brand-crimson' : 'bg-brand-primary',
+                ]}
+              />
+              <Heading
+                as="p"
+                variant="eyebrow"
+                class:list={[isAccent ? 'text-brand-crimson' : 'text-brand-primary']}
+              >
+                {data.eyebrow}
+              </Heading>
+            </div>
+          )
+        }
+
+        <Heading
+          as="h2"
+          variant={data.headingStyle === 'script' ? 'script' : 'display'}
+          class:list={[isAccent ? 'text-ink-inverse' : 'text-ink']}
+        >
+          {data.heading}
+        </Heading>
+
+        <p
+          class:list={[
+            'mt-5 text-lg leading-relaxed',
+            isAccent ? 'text-ink-inverse/85' : 'text-ink-muted',
+          ]}
+        >
+          {data.description}
+        </p>
+
+        <div class="mt-8">
+          <Button
+            href={data.cta.href}
+            external={data.cta.external}
+            modalTarget={data.cta.modalTarget}
+            variant={data.cta.variant}
+          >
+            {data.cta.label}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</Section>

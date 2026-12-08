@@ -1,0 +1,83 @@
+---
+import Button from '@components/ui/Button.astro';
+import type { CtaAction, NavItem } from '@data/types';
+
+interface Props {
+  items: NavItem[];
+  cta: CtaAction;
+  closeLabel: string;
+  navLabel: string;
+}
+
+const { items, cta, closeLabel, navLabel } = Astro.props;
+---
+
+<dialog
+  id="mobile-menu-dialog"
+  aria-label={navLabel}
+  class="site-modal m-0 ml-auto h-dvh max-h-dvh w-full max-w-sm border-l border-border bg-surface p-0 text-ink shadow-modal"
+>
+  <div class="flex h-full flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-end border-b border-border pb-4">
+        <button
+          type="button"
+          data-mobile-menu-close
+          aria-label={closeLabel}
+          class="inline-flex h-10 w-10 items-center justify-center border border-border text-2xl leading-none text-ink cursor-pointer"
+        >
+          &times;
+        </button>
+      </div>
+
+      <nav aria-label={navLabel} class="mt-6">
+        <ul class="flex flex-col gap-4">
+          {
+            items.map((item) => (
+              <li class="border-b border-border pb-3">
+                {item.children ? (
+                  <div>
+                    <span class="block font-sans text-xs font-semibold uppercase tracking-widest text-ink-muted">
+                      {item.label}
+                    </span>
+                    <ul class="mt-2 flex flex-col gap-2 pl-3">
+                      {item.children.map((child) => (
+                        <li>
+                          <a
+                            href={child.href}
+                            class="block font-sans text-sm uppercase tracking-wider text-ink hover:text-brand-primary"
+                          >
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <a
+                    href={item.href}
+                    class="block font-sans text-sm font-medium uppercase tracking-widest text-ink hover:text-brand-primary"
+                  >
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="pt-6">
+      <Button
+        href={cta.href}
+        external={cta.external}
+        modalTarget={cta.modalTarget}
+        variant={cta.variant}
+        fullWidth
+      >
+        {cta.label}
+      </Button>
+    </div>
+  </div>
+</dialog>

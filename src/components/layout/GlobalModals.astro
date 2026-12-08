@@ -1,0 +1,24 @@
+---
+import NewsletterModal from '@components/sections/NewsletterModal.astro';
+import ReservationModal from '@components/sections/ReservationModal.astro';
+import { newsletterModalData, reservationModalData } from '@data/modals';
+import { siteConfig } from '@data/site';
+import { yelpConfig } from '@data/yelp';
+
+interface Props {
+  closeLabel?: string;
+}
+
+const { closeLabel = siteConfig.a11y.closeModalLabel } = Astro.props;
+---
+
+<ReservationModal
+  data={reservationModalData}
+  yelp={yelpConfig}
+  closeLabel={closeLabel}
+/>
+
+<NewsletterModal
+  data={newsletterModalData}
+  closeLabel={closeLabel}
+/>
