@@ -1,5 +1,7 @@
 ---
 import AwardsStrip from '@components/sections/AwardsStrip.astro';
+import CredentialsStrip from '@components/sections/CredentialsStrip.astro';
+import DiningMomentsSection from '@components/sections/DiningMomentsSection.astro';
 import EditorialIntro from '@components/sections/EditorialIntro.astro';
 import EditorialTicker from '@components/sections/EditorialTicker.astro';
 import HeroCarousel from '@components/sections/HeroCarousel.astro';
@@ -19,6 +21,8 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   <HeroCarousel data={homeData.hero} />
   <EditorialTicker data={homeData.ticker} />
   <EditorialIntro data={homeData.intro} />
+  <CredentialsStrip data={homeData.credentials} />
+  <DiningMomentsSection data={homeData.diningMoments} />
   <SplitFeature data={homeData.privateDining} />
   <SplitFeature data={homeData.menus} />
   <OverlayBanner data={homeData.orderOnline} />

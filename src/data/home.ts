@@ -1,3 +1,5 @@
+import dishMargherita from '@assets/dishes/dish-margherita.jpg';
+import dishNegroni from '@assets/dishes/dish-negroni.jpg';
 import heroPasta from '@assets/hero/hero-pasta.jpg';
 import heroScallops from '@assets/hero/hero-scallops.jpg';
 import heroSpaghetti from '@assets/hero/hero-spaghetti.jpg';
@@ -61,6 +63,65 @@ export const homeData: HomePageData = {
     description:
       'Born from Neapolitan warmth and Northern Italian restraint, our kitchen lets peak-season ingredients, hand-extruded dough, and wood-fired hearth flavors speak quietly and memorably.',
   },
+  credentials: {
+    ariaLabel: 'Venezia house credentials',
+    items: [
+      { value: 20, suffix: '+', label: 'Years of Italian Hospitality' },
+      { value: 250, suffix: '+', label: 'Curated Cellar Labels' },
+      { value: 100, suffix: '%', label: 'Daily Bronze-Die Pasta' },
+      { value: 3, suffix: '', label: 'Private Dining Salons' },
+    ],
+  },
+  diningMoments: {
+    eyebrow: 'Choose Your Moment',
+    heading: 'From Sunlit Lunch to Candlelit Dinner',
+    subtitle: 'Switch between our three daily rituals to preview the mood, dish, and pour curated for each hour.',
+    menuCtaLabel: 'Explore Full Menu',
+    moments: [
+      {
+        id: 'midday',
+        label: 'Midday',
+        hours: 'Monday – Saturday · 11:30 AM – 3:00 PM',
+        atmosphere: 'Bright natural light, warm focaccia from the hearth, and unhurried business or family lunches.',
+        dishLabel: 'Recommended Dish',
+        dishName: 'Margherita Classica Flatbread',
+        dishNote: '72-hour cold-fermented sourdough blistered with San Marzano tomatoes and buffalo mozzarella.',
+        pourLabel: 'Suggested Pour',
+        pourName: 'Valdobbiadene Prosecco Superiore DOCG',
+        image: dishMargherita,
+        imageAlt: 'Wood-fired Margherita sourdough flatbread with blistered crust and sweet basil.',
+        ctaLabel: 'Reserve Midday Table',
+      },
+      {
+        id: 'aperitivo',
+        label: 'Aperitivo',
+        hours: 'Daily Lounge & Patio · 4:00 PM – 6:30 PM',
+        atmosphere: 'Golden-hour warmth at the travertine bar with barrel-aged cocktails and Venetian small plates.',
+        dishLabel: 'Recommended Pairing',
+        dishName: 'Negroni Invecchiato & Burrata',
+        dishNote: 'Oak-rested Negroni with charred blood orange peel served alongside creamy Pugliese burrata.',
+        pourLabel: 'Signature Cocktail',
+        pourName: 'Venezia Limoncello Spritz or Barrel Negroni',
+        image: dishNegroni,
+        imageAlt: 'Barrel-aged Negroni cocktail over clear ice with charred orange peel on travertine.',
+        ctaLabel: 'Reserve Aperitivo Seating',
+      },
+      {
+        id: 'dinner',
+        label: 'Dinner',
+        hours: 'Nightly · 5:00 PM – 10:30 PM',
+        atmosphere: 'Candlelit white-linen dining, hand-rolled truffle pasta, prime steaks, and reserve Piedmont vintages.',
+        dishLabel: 'Chef’s Evening Feature',
+        dishName: 'Capesante allo Zafferano',
+        dishNote: 'Pan-seared diver sea scallops over creamy Milanese saffron risotto finished with micro herbs.',
+        pourLabel: 'Sommelier Reserve',
+        pourName: 'Barolo DOCG or Gavi di Gavi, Piedmont',
+        image: heroScallops,
+        imageAlt: 'Pan-seared sea scallops over saffron risotto beside chilled white wine.',
+        ctaLabel: 'Reserve Dinner Table',
+      },
+    ],
+  },
   privateDining: {
     id: 'private-dining',
     eyebrow: 'La Cantina & Il Giardino',
@@ -83,6 +144,7 @@ export const homeData: HomePageData = {
     eyebrow: 'From Dawn to Last Pour',
     heading: 'Seasonal Menus',
     headingStyle: 'script',
+    transitionHeadingName: 'menus-shared-title',
     description:
       'Explore handmade pastas, seared diver scallops, artisanal flatbreads, and an award-winning cellar of Italian and California wines crafted for lunch and evening dining.',
     cta: {

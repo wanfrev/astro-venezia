@@ -283,6 +283,42 @@ dialog.site-modal[open] {
   clip-path: inset(0 0 0 0);
 }
 
+/* Tactile sweep-fill button hover */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(102%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sweep:hover::before {
+  transform: translateY(0);
+}
+
+.btn-sweep-primary::before {
+  background-color: var(--color-brand-primary-hover);
+}
+
+.btn-sweep-secondary::before {
+  background-color: var(--color-brand-secondary-hover);
+}
+
+.btn-sweep-outline::before {
+  background-color: var(--color-brand-secondary);
+}
+
+.btn-sweep-inverse::before {
+  background-color: var(--color-surface-elevated);
+}
+
 /* Hero slide progress fill & header reading thread */
 @keyframes heroProgress {
   from {

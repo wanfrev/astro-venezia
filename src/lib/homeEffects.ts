@@ -106,13 +106,14 @@ export function initHomeEffects(): void {
 
           const target = Number(el.dataset.countTo ?? '0');
           const decimals = Number(el.dataset.countDecimals ?? '0');
+          const suffix = el.dataset.countSuffix ?? '';
           const duration = 1100;
           const start = performance.now();
 
           const tick = (now: number) => {
             const t = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = (target * eased).toFixed(decimals);
+            el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
             if (t < 1) window.requestAnimationFrame(tick);
           };
 

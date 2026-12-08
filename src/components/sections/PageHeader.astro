@@ -7,9 +7,10 @@ import type { PageHeaderData } from '@data/types';
 
 interface Props {
   data: PageHeaderData;
+  transitionTitleName?: string;
 }
 
-const { data } = Astro.props;
+const { data, transitionTitleName } = Astro.props;
 ---
 
 <Section surface="elevated" spacing="sm" class="border-b border-border">
@@ -22,9 +23,11 @@ const { data } = Astro.props;
       )
     }
 
-    <Heading as="h1" variant="script" align="center" class="text-ink">
-      {data.title}
-    </Heading>
+    <div transition:name={transitionTitleName}>
+      <Heading as="h1" variant="script" align="center" class="text-ink">
+        {data.title}
+      </Heading>
+    </div>
 
     {
       data.subtitle && (

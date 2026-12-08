@@ -14,7 +14,7 @@ src/
 ├── components/
 │   ├── ui/                 # Reusable, content-agnostic primitives (Button, Card, Container, Section, Heading, Badge, AwardBadge, StarRating, MenuDishItem, DishShowcasePanel, FormField, Modal, ItalianAccentBar, SocialIcons)
 │   ├── layout/             # Global chrome (Header, HeaderNav, MobileMenu, MobileBottomBar, Footer, GlobalModals, SeoHead)
-│   └── sections/           # Independent page sections (HeroCarousel, EditorialTicker, EditorialIntro, SplitFeature, OverlayBanner, AwardsStrip, YelpReviewsSection, SocialConnect, NewsletterBanner, PageHeader, MenuTabsSection, LocationSection, EditorialGridSection, EventsGridSection, InteractiveFormSection, PromoModal, ReservationModal, NewsletterModal)
+│   └── sections/           # Independent page sections (HeroCarousel, EditorialTicker, EditorialIntro, CredentialsStrip, DiningMomentsSection, SplitFeature, OverlayBanner, AwardsStrip, YelpReviewsSection, SocialConnect, NewsletterBanner, PageHeader, MenuTabsSection, LocationSection, EditorialGridSection, EventsGridSection, InteractiveFormSection, PromoModal, ReservationModal, NewsletterModal)
 ├── content/
 │   └── events/             # Astro Content Collection (Markdown files for upcoming restaurant events)
 ├── content.config.ts       # Astro 5 Content Layer schema for events
@@ -29,7 +29,7 @@ src/
 │   └── pages.ts            # Inner pages copy, salons, policies, gift cards, careers, press, contact
 ├── layouts/
 │   └── BaseLayout.astro    # HTML shell, self-hosted fonts, ClientRouter View Transitions, global CSS, modals slot
-├── lib/                    # Progressive client/server helpers (siteMotion.ts, heroCarousel.ts, menuTabs.ts, menuMedia.ts, interactiveForms.ts)
+├── lib/                    # Progressive client/server helpers (siteMotion.ts, homeEffects.ts, diningMoments.ts, heroCarousel.ts, menuTabs.ts, menuMedia.ts, interactiveForms.ts)
 ├── pages/                  # Route assemblers ONLY: import BaseLayout, sections, and data
 └── styles/
     └── global.css          # Design system tokens (@theme), base rules, modal & scroll-reveal CSS

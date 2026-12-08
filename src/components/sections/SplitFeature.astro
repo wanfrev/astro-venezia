@@ -64,15 +64,17 @@ const mediaFirst = data.mediaPosition === 'left';
           )
         }
 
-        <Heading
-          as="h2"
-          variant={data.headingStyle === 'script' ? 'script' : 'display'}
-          class:list={[isAccent ? 'text-ink-inverse' : 'text-ink']}
-        >
-          <span class="clip-reveal">
-            <span class="clip-reveal-inner">{data.heading}</span>
-          </span>
-        </Heading>
+        <div transition:name={data.transitionHeadingName}>
+          <Heading
+            as="h2"
+            variant={data.headingStyle === 'script' ? 'script' : 'display'}
+            class:list={[isAccent ? 'text-ink-inverse' : 'text-ink']}
+          >
+            <span class="clip-reveal">
+              <span class="clip-reveal-inner">{data.heading}</span>
+            </span>
+          </Heading>
+        </div>
 
         <p
           class:list={[

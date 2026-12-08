@@ -172,10 +172,46 @@ export interface ReservationModalData {
   disclaimer: string;
 }
 
+export interface CredentialItem {
+  value: number;
+  suffix?: string;
+  label: string;
+}
+
+export interface CredentialsStripData {
+  ariaLabel: string;
+  items: CredentialItem[];
+}
+
+export interface DiningMomentItem {
+  id: string;
+  label: string;
+  hours: string;
+  atmosphere: string;
+  dishLabel: string;
+  dishName: string;
+  dishNote: string;
+  pourLabel: string;
+  pourName: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  ctaLabel: string;
+}
+
+export interface DiningMomentsData {
+  eyebrow: string;
+  heading: string;
+  subtitle: string;
+  menuCtaLabel: string;
+  moments: DiningMomentItem[];
+}
+
 export interface HomePageData {
   hero: HeroCarouselData;
   ticker: EditorialTickerData;
   intro: EditorialIntroData;
+  credentials: CredentialsStripData;
+  diningMoments: DiningMomentsData;
   privateDining: SplitFeatureData;
   menus: SplitFeatureData;
   orderOnline: OverlayBannerData;
@@ -190,6 +226,7 @@ export interface SplitFeatureData {
   eyebrow?: string;
   heading: string;
   headingStyle: 'script' | 'sans';
+  transitionHeadingName?: string;
   description: string;
   cta: CtaAction;
   image: ImageMetadata;

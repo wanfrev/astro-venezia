@@ -6,6 +6,6 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title={menusData.header.title} description={menusData.header.subtitle}>
-  <PageHeader data={menusData.header} />
+  <PageHeader data={menusData.header} transitionTitleName="menus-shared-title" />
   <MenuTabsSection data={menusData} />
 </BaseLayout>
