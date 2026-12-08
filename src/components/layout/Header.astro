@@ -70,6 +70,10 @@ const { currentPath } = Astro.props;
     </div>
   </Container>
 
+  <div aria-hidden="true" class="h-0.5 w-full bg-transparent overflow-hidden">
+    <div data-scroll-progress class="scroll-progress-bar h-full w-full bg-brand-primary" />
+  </div>
+
   <MobileMenu
     items={navigationConfig.main}
     cta={navigationConfig.headerCta}

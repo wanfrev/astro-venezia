@@ -19,7 +19,8 @@ const { data } = Astro.props;
     alt={data.imageAlt}
     widths={[768, 1280, 1920]}
     sizes="100vw"
-    class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
+    data-parallax="22"
+    class="absolute inset-0 h-full w-full object-cover object-center will-change-transform transition-transform duration-1000 ease-out group-hover:scale-105"
   />
   <div
     aria-hidden="true"
@@ -30,7 +31,9 @@ const { data } = Astro.props;
     <ItalianAccentBar variant="compact" class="mb-6" />
 
     <Heading as="h2" variant="script" align="center" class="text-ink-inverse">
-      {data.heading}
+      <span class="clip-reveal">
+        <span class="clip-reveal-inner">{data.heading}</span>
+      </span>
     </Heading>
 
     {

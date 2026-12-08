@@ -220,6 +220,94 @@ dialog.site-modal[open] {
 .revealed .reveal-stagger > *:nth-child(4) { transition-delay: 270ms; }
 .revealed .reveal-stagger > *:nth-child(5) { transition-delay: 360ms; }
 
+/* Clip-mask editorial headline reveal */
+@keyframes clipRise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.clip-reveal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+
+.clip-reveal-inner {
+  display: inline-block;
+  transform: translateY(108%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealed .clip-reveal-inner {
+  transform: translateY(0);
+}
+
+.clip-reveal-immediate .clip-reveal-inner {
+  animation: clipRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+/* Hand-drawn SVG brushstroke underline */
+.editorial-stroke-path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.revealed .editorial-stroke-path {
+  stroke-dashoffset: 0;
+}
+
+/* Scroll-scrubbed manifesto highlight */
+.scroll-word {
+  color: var(--color-ink);
+  opacity: 0.24;
+  transition: opacity 0.28s ease-out;
+}
+
+.scroll-word.is-lit {
+  opacity: 1;
+}
+
+/* Editorial curtain reveal on photography */
+.curtain-reveal {
+  clip-path: inset(12% 0 0 0);
+  transition: clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealed .curtain-reveal {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Hero slide progress fill & header reading thread */
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-fill {
+  transform-origin: left center;
+  animation: heroProgress 6.2s linear forwards;
+}
+
+.hero-progress-fill[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -231,14 +319,29 @@ dialog.site-modal[open] {
   .hero-cascade-3,
   .hero-cascade-4,
   .editorial-marquee-track,
+  .clip-reveal-immediate .clip-reveal-inner,
+  .hero-progress-fill,
   dialog.site-modal[open] {
     animation: none;
   }
 
   .revealable,
-  .reveal-stagger > * {
+  .reveal-stagger > *,
+  .clip-reveal-inner,
+  .curtain-reveal {
     opacity: 1;
     transform: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  .editorial-stroke-path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .scroll-word {
+    opacity: 1;
     transition: none;
   }
 }

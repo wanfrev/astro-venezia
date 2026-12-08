@@ -16,6 +16,7 @@ export function initHeroCarousels(): void {
     const toggleBtn = root.querySelector<HTMLButtonElement>('[data-hero-toggle]');
     const toggleText = root.querySelector<HTMLElement>('[data-hero-toggle-text]');
     const counterEl = root.querySelector<HTMLElement>('[data-hero-counter]');
+    const progressEl = root.querySelector<HTMLElement>('[data-hero-progress]');
     const pauseLabel = root.dataset.pauseLabel ?? '';
     const playLabel = root.dataset.playLabel ?? '';
 
@@ -39,6 +40,11 @@ export function initHeroCarousels(): void {
       if (counterEl) {
         counterEl.textContent = `${formatNum(index + 1)} / ${formatNum(slides.length)}`;
       }
+      if (progressEl) {
+        progressEl.classList.remove('hero-progress-fill');
+        void progressEl.offsetWidth;
+        progressEl.classList.add('hero-progress-fill');
+      }
     };
 
     const step = (delta: number) => {
@@ -51,6 +57,7 @@ export function initHeroCarousels(): void {
       toggleBtn?.setAttribute('aria-pressed', String(paused));
       toggleBtn?.setAttribute('aria-label', label);
       if (toggleText) toggleText.textContent = label;
+      progressEl?.setAttribute('data-paused', String(paused));
     };
 
     const start = () => {

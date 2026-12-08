@@ -33,11 +33,19 @@ export function initSiteMotion(): void {
       'scroll',
       () => {
         const header = document.querySelector<HTMLElement>('[data-site-header]');
-        if (!header) return;
-        const scrolled = window.scrollY > 24;
-        header.classList.toggle('shadow-header', scrolled);
-        header.classList.toggle('bg-surface/92', scrolled);
-        header.classList.toggle('bg-surface/98', !scrolled);
+        if (header) {
+          const scrolled = window.scrollY > 24;
+          header.classList.toggle('shadow-header', scrolled);
+          header.classList.toggle('bg-surface/92', scrolled);
+          header.classList.toggle('bg-surface/98', !scrolled);
+        }
+
+        const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+        if (progressBar) {
+          const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+          progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
       },
       { passive: true },
     );

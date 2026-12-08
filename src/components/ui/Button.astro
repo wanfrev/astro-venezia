@@ -44,6 +44,8 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: 'px-8 py-3.5 text-xs tracking-widest',
 };
 
+const isMagnetic = variant !== 'ghost';
+
 const baseClasses = [
   'inline-flex items-center justify-center gap-2 font-sans font-medium uppercase rounded-sm transition-all duration-300 cursor-pointer whitespace-nowrap',
   variantClasses[variant],
@@ -60,6 +62,7 @@ const baseClasses = [
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       aria-label={ariaLabel}
+      data-magnetic={isMagnetic ? '' : undefined}
       class:list={baseClasses}
     >
       <slot />
@@ -69,6 +72,7 @@ const baseClasses = [
       type={type}
       data-modal-open={modalTarget}
       aria-label={ariaLabel}
+      data-magnetic={isMagnetic ? '' : undefined}
       class:list={baseClasses}
     >
       <slot />

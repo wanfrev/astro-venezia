@@ -66,8 +66,13 @@ const { title, description, canonicalPath, noIndex } = Astro.props;
     <slot name="modals" />
 
     <script>
+      import { initHomeEffects } from '@lib/homeEffects';
       import { initSiteMotion } from '@lib/siteMotion';
-      document.addEventListener('astro:page-load', initSiteMotion);
+
+      document.addEventListener('astro:page-load', () => {
+        initSiteMotion();
+        initHomeEffects();
+      });
     </script>
   </body>
 </html>

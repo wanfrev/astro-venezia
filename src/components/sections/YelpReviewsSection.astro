@@ -26,7 +26,9 @@ const hasEmbedHtml =
           <Badge variant="yelp">{yelp.ratingSummary.label}</Badge>
 
           <Heading as="h2" variant="script" align="center" class="mt-3 text-ink">
-            {yelp.reviews.heading}
+            <span class="clip-reveal">
+              <span class="clip-reveal-inner">{yelp.reviews.heading}</span>
+            </span>
           </Heading>
 
           <p class="mt-2 text-lg text-ink-muted">{yelp.reviews.subtitle}</p>
@@ -37,7 +39,13 @@ const hasEmbedHtml =
               label={`${yelp.ratingSummary.rating} / 5`}
             />
             <span class="font-sans text-xs font-semibold uppercase tracking-widest text-ink">
-              {yelp.ratingSummary.rating.toFixed(1)} &middot; {yelp.ratingSummary.reviewCount}
+              <span data-count-to={yelp.ratingSummary.rating} data-count-decimals="1">
+                {yelp.ratingSummary.rating.toFixed(1)}
+              </span>
+              {' '}&middot;{' '}
+              <span data-count-to={yelp.ratingSummary.reviewCount} data-count-decimals="0">
+                {yelp.ratingSummary.reviewCount}
+              </span>
             </span>
           </div>
         </div>

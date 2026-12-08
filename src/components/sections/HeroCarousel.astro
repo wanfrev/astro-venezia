@@ -58,8 +58,10 @@ const initialCounter = `01 / ${String(data.slides.length).padStart(2, '0')}`;
           {data.eyebrow}
         </p>
 
-        <h1 class="hero-cascade-2 mt-4 font-script italic font-normal text-5xl sm:text-6xl lg:text-7xl leading-none tracking-tight text-ink-inverse">
-          {data.headline}
+        <h1 class="mt-4 font-script italic font-normal text-5xl sm:text-6xl lg:text-7xl leading-none tracking-tight text-ink-inverse">
+          <span class="clip-reveal clip-reveal-immediate">
+            <span class="clip-reveal-inner">{data.headline}</span>
+          </span>
         </h1>
 
         <p class="hero-cascade-3 mt-5 max-w-xl text-lg sm:text-xl leading-relaxed text-ink-inverse/90">

@@ -9,10 +9,15 @@ interface Props {
 const { initialCounter, prevLabel, nextLabel, pauseLabel } = Astro.props;
 ---
 
-<div class="mt-12 flex items-center justify-between border-t border-ink-inverse/20 pt-5">
-  <span data-hero-counter class="font-sans text-xs font-medium tracking-widest text-ink-inverse/80">
-    {initialCounter}
-  </span>
+<div class="mt-12 flex items-center justify-between gap-6 border-t border-ink-inverse/20 pt-5">
+  <div class="flex items-center gap-4">
+    <span data-hero-counter class="font-sans text-xs font-medium tracking-widest text-ink-inverse/80">
+      {initialCounter}
+    </span>
+    <span aria-hidden="true" class="hidden sm:block h-0.5 w-24 overflow-hidden rounded-full bg-ink-inverse/25">
+      <span data-hero-progress class="hero-progress-fill block h-full w-full bg-brand-crimson" />
+    </span>
+  </div>
 
   <div class="flex items-center gap-2">
     <button
