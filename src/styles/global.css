@@ -344,6 +344,113 @@ dialog.site-modal[open] {
   will-change: transform;
 }
 
+/* Brand Logo — Metallic Specular Shimmer & Luxury Entrance Curtain */
+@keyframes logoShimmerSweep {
+  0% {
+    background-position: 180% 0;
+  }
+  42%, 100% {
+    background-position: -80% 0;
+  }
+}
+
+@keyframes logoShimmerHover {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes curtainLogoIn {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.95);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.brand-logo-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.brand-logo-glow-dark {
+  filter: drop-shadow(0 6px 22px rgb(194 125 86 / 0.28));
+}
+
+.brand-logo-glow-light {
+  filter: drop-shadow(0 2px 5px rgb(28 23 20 / 0.22));
+}
+
+.brand-logo-shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    112deg,
+    transparent 32%,
+    rgb(255 248 220 / 0.85) 48%,
+    rgb(255 230 155 / 0.45) 54%,
+    transparent 68%
+  );
+  background-size: 240% 100%;
+  background-position: 180% 0;
+  mix-blend-mode: screen;
+  -webkit-mask-image: var(--logo-mask);
+  mask-image: var(--logo-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.brand-logo-shimmer-auto {
+  animation: logoShimmerSweep 5.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s infinite;
+}
+
+.brand-logo-wrap:hover .brand-logo-shimmer-hover {
+  animation: logoShimmerHover 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.brand-logo-float {
+  animation: logoFloat 6s ease-in-out infinite;
+}
+
+.logo-curtain {
+  transition:
+    transform 0.95s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.6s ease 0.35s;
+}
+
+.logo-curtain.is-exiting {
+  transform: translateY(-102%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo-curtain-inner {
+  animation: curtainLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -357,8 +464,16 @@ dialog.site-modal[open] {
   .editorial-marquee-track,
   .clip-reveal-immediate .clip-reveal-inner,
   .hero-progress-fill,
+  .brand-logo-shimmer-auto,
+  .brand-logo-wrap:hover .brand-logo-shimmer-hover,
+  .brand-logo-float,
+  .logo-curtain-inner,
   dialog.site-modal[open] {
     animation: none;
+  }
+
+  .logo-curtain {
+    display: none;
   }
 
   .revealable,

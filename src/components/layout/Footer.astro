@@ -1,4 +1,5 @@
 ---
+import BrandLogo from '@components/ui/BrandLogo.astro';
 import Button from '@components/ui/Button.astro';
 import Container from '@components/ui/Container.astro';
 import SocialIcons from '@components/ui/SocialIcons.astro';
@@ -22,9 +23,9 @@ const currentYear = new Date().getFullYear();
   <Container size="wide">
     <div class="grid grid-cols-1 gap-10 py-section-sm md:grid-cols-2 lg:grid-cols-4">
       <div class="space-y-4">
-        <p class="font-script text-4xl italic leading-none text-ink-inverse">
-          {siteConfig.brand.name}
-        </p>
+        <a href="/" aria-label={`${siteConfig.brand.name} ${siteConfig.brand.subtitle}`} class="inline-block">
+          <BrandLogo size="lg" surface="dark" shimmer="auto" />
+        </a>
         <p class="font-sans text-xs uppercase tracking-widest text-brand-crimson">
           {siteConfig.brand.subtitle}
         </p>

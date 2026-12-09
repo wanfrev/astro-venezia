@@ -1,0 +1,67 @@
+---
+import { getImage, Image } from 'astro:assets';
+import veneziaLogo from '@assets/brand/venezia-logo.png';
+import { siteConfig } from '@data/site';
+
+interface Props {
+  alt?: string;
+  size?: 'sm' | 'md' | 'lg' | 'hero' | 'curtain';
+  surface?: 'light' | 'dark';
+  shimmer?: 'hover' | 'auto' | 'none';
+  floating?: boolean;
+  eager?: boolean;
+  class?: string;
+}
+
+const {
+  alt = `${siteConfig.brand.name} ${siteConfig.brand.subtitle}`,
+  size = 'md',
+  surface = 'dark',
+  shimmer = 'hover',
+  floating = false,
+  eager = false,
+  class: className = '',
+} = Astro.props;
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'h-8 sm:h-9 w-auto',
+  md: 'h-10 sm:h-11 w-auto',
+  lg: 'h-12 sm:h-14 w-auto',
+  hero: 'h-14 sm:h-20 lg:h-24 w-auto',
+  curtain: 'h-20 sm:h-28 lg:h-32 w-auto',
+};
+
+const maskAsset = await getImage({ src: veneziaLogo, width: 640, format: 'webp' });
+---
+
+<span
+  class:list={[
+    'brand-logo-wrap transition-transform duration-500 ease-out',
+    surface === 'dark' ? 'brand-logo-glow-dark' : 'brand-logo-glow-light',
+    floating && 'brand-logo-float',
+    className,
+  ]}
+  style={`--logo-mask: url('${maskAsset.src}')`}
+>
+  <Image
+    src={veneziaLogo}
+    alt={alt}
+    widths={[320, 640, 940]}
+    sizes="(min-width: 1024px) 360px, 240px"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class:list={['block select-none object-contain', sizeClasses[size]]}
+  />
+
+  {
+    shimmer !== 'none' && (
+      <span
+        aria-hidden="true"
+        class:list={[
+          'brand-logo-shimmer',
+          shimmer === 'auto' ? 'brand-logo-shimmer-auto' : 'brand-logo-shimmer-hover',
+        ]}
+      />
+    )
+  }
+</span>

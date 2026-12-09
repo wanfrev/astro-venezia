@@ -1,4 +1,5 @@
 ---
+import BrandLogo from '@components/ui/BrandLogo.astro';
 import Button from '@components/ui/Button.astro';
 import Heading from '@components/ui/Heading.astro';
 import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
@@ -20,6 +21,9 @@ const useYelpIframe =
 
 <Modal id="modal-reservations" title={data.title} closeLabel={closeLabel} theme="dark">
   <div class="text-center">
+    <div class="mb-4 flex justify-center">
+      <BrandLogo size="sm" surface="dark" shimmer="auto" />
+    </div>
     <Heading as="h2" variant="script" align="center" class="text-ink-inverse">
       {data.title}
     </Heading>

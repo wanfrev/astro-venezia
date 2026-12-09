@@ -1,0 +1,41 @@
+---
+import BrandLogo from '@components/ui/BrandLogo.astro';
+import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
+import { siteConfig } from '@data/site';
+
+interface Props {
+  eyebrow?: string;
+}
+
+const {
+  eyebrow = `${siteConfig.brand.subtitle} · Est. ${siteConfig.brand.establishedYear}`,
+} = Astro.props;
+---
+
+<div
+  data-logo-curtain
+  aria-hidden="true"
+  class="logo-curtain fixed inset-0 z-50 flex flex-col items-center justify-center bg-surface-dark px-6 text-center cursor-pointer"
+>
+  <script is:inline>
+    if (
+      sessionStorage.getItem('venezia-curtain-seen') === '1' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.currentScript?.parentElement?.remove();
+    }
+  </script>
+
+  <div class="logo-curtain-inner flex flex-col items-center">
+    <BrandLogo size="curtain" surface="dark" shimmer="auto" eager />
+    <ItalianAccentBar variant="compact" class="mt-6" />
+    <p class="mt-4 font-sans text-xs font-medium uppercase tracking-widest text-brand-crimson">
+      {eyebrow}
+    </p>
+  </div>
+</div>
+
+<script>
+  import { initLogoCurtain } from '@lib/logoCurtain';
+  document.addEventListener('astro:page-load', initLogoCurtain);
+</script>

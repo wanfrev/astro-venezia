@@ -5,6 +5,7 @@ import DiningMomentsSection from '@components/sections/DiningMomentsSection.astr
 import EditorialIntro from '@components/sections/EditorialIntro.astro';
 import EditorialTicker from '@components/sections/EditorialTicker.astro';
 import HeroCarousel from '@components/sections/HeroCarousel.astro';
+import LogoCurtain from '@components/sections/LogoCurtain.astro';
 import NewsletterBanner from '@components/sections/NewsletterBanner.astro';
 import OverlayBanner from '@components/sections/OverlayBanner.astro';
 import PromoModal from '@components/sections/PromoModal.astro';
@@ -18,6 +19,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
+  <LogoCurtain />
   <HeroCarousel data={homeData.hero} />
   <EditorialTicker data={homeData.ticker} />
   <EditorialIntro data={homeData.intro} />

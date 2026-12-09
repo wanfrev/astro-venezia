@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import BrandLogo from '@components/ui/BrandLogo.astro';
 import Button from '@components/ui/Button.astro';
 import Heading from '@components/ui/Heading.astro';
 import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
@@ -28,10 +29,10 @@ const { data, brandName, brandSubtitle, closeLabel } = Astro.props;
       <div data-promo-root data-storage-key={data.storageKey}>
         <ItalianAccentBar variant="compact" />
 
-        <p class="mt-5 font-sans text-base font-semibold uppercase tracking-widest text-ink">
-          {brandName}
-        </p>
-        <p class="font-sans text-xs uppercase tracking-widest text-ink-muted">
+        <div class="mt-5 flex justify-center">
+          <BrandLogo alt={`${brandName} ${brandSubtitle}`} size="md" surface="light" shimmer="auto" />
+        </div>
+        <p class="mt-2 font-sans text-xs uppercase tracking-widest text-ink-muted">
           {brandSubtitle}
         </p>
 
@@ -90,8 +91,10 @@ const { data, brandName, brandSubtitle, closeLabel } = Astro.props;
     const key = promoRoot.dataset.storageKey ?? 'promo-dismissed';
     if (!sessionStorage.getItem(key)) {
       window.setTimeout(() => {
-        if (!document.querySelector('dialog[open]')) dialog.showModal();
-      }, 1200);
+        if (!document.querySelector('dialog[open]') && !document.querySelector('[data-logo-curtain]')) {
+          dialog.showModal();
+        }
+      }, 3200);
     }
     dialog.addEventListener('close', () => sessionStorage.setItem(key, '1'));
   });
