@@ -2,6 +2,7 @@
 import Button from '@components/ui/Button.astro';
 import Container from '@components/ui/Container.astro';
 import Heading from '@components/ui/Heading.astro';
+import ScrollConnector from '@components/ui/ScrollConnector.astro';
 import Section from '@components/ui/Section.astro';
 import type { NewsletterBannerData } from '@data/types';
 
@@ -12,8 +13,10 @@ interface Props {
 const { data } = Astro.props;
 ---
 
-<Section surface="surface" spacing="sm" reveal class="border-t border-border">
+<Section surface="surface" spacing="sm" reveal>
   <Container size="prose" class="text-center">
+    <ScrollConnector class="mb-6" />
+
     <Heading as="h2" variant="section" align="center" class="text-ink">
       {data.heading}
     </Heading>

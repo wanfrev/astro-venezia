@@ -62,7 +62,7 @@ const initial = resolvedMoments[0];
         }
       </div>
 
-      <div class="mt-10 grid grid-cols-1 items-center gap-8 rounded-sm border border-border bg-surface-elevated p-6 sm:p-10 shadow-card lg:grid-cols-12 lg:gap-12">
+      <div data-scroll-scale class="mt-10 grid grid-cols-1 items-center gap-8 rounded-sm border border-border bg-surface-elevated p-6 sm:p-10 shadow-card lg:grid-cols-12 lg:gap-12">
         <div class="curtain-reveal aspect-4/3 overflow-hidden rounded-sm border border-border bg-surface-dark lg:col-span-6">
           <img
             data-moment-img
@@ -72,7 +72,7 @@ const initial = resolvedMoments[0];
           />
         </div>
 
-        <div class="space-y-5 lg:col-span-6">
+        <div data-scroll-drift="10" class="space-y-5 lg:col-span-6">
           <p data-moment-hours class="font-sans text-xs font-semibold uppercase tracking-widest text-brand-primary">
             {initial.hours}
           </p>

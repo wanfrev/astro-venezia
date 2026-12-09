@@ -12,7 +12,7 @@ Follow every rule in this document when adding sections, editing content, or adj
 src/
 ├── assets/                 # Local images processed via astro:assets (<Image /> / <Picture />)
 ├── components/
-│   ├── ui/                 # Reusable, content-agnostic primitives (BrandLogo, Button, Card, Container, Section, Heading, Badge, AwardBadge, StarRating, MenuDishItem, DishShowcasePanel, FormField, Modal, ItalianAccentBar, SocialIcons)
+│   ├── ui/                 # Reusable, content-agnostic primitives (BrandLogo, Button, Card, Container, Section, Heading, Badge, AwardBadge, StarRating, MenuDishItem, DishShowcasePanel, FormField, Modal, ItalianAccentBar, ScrollConnector, SocialIcons)
 │   ├── layout/             # Global chrome (Header, HeaderNav, MobileMenu, MobileBottomBar, Footer, GlobalModals, SeoHead)
 │   └── sections/           # Independent page sections (LogoCurtain, HeroCarousel, EditorialTicker, EditorialIntro, CredentialsStrip, DiningMomentsSection, SplitFeature, OverlayBanner, AwardsStrip, YelpReviewsSection, SocialConnect, NewsletterBanner, PageHeader, MenuTabsSection, LocationSection, EditorialGridSection, EventsGridSection, InteractiveFormSection, PromoModal, ReservationModal, NewsletterModal)
 ├── content/

@@ -1,0 +1,15 @@
+---
+interface Props {
+  tone?: 'primary' | 'inverse';
+  class?: string;
+}
+
+const { tone = 'primary', class: className = '' } = Astro.props;
+const lineColor = tone === 'inverse' ? 'bg-brand-crimson/70' : 'bg-brand-primary/60';
+const dotColor = tone === 'inverse' ? 'bg-brand-crimson' : 'bg-brand-primary';
+---
+
+<div aria-hidden="true" class:list={['flex flex-col items-center py-2', className]}>
+  <span data-scroll-thread class:list={['scroll-thread block h-14 w-px', lineColor]} />
+  <span class:list={['mt-1.5 h-1.5 w-1.5 rotate-45', dotColor]} />
+</div>

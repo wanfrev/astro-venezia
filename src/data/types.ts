@@ -108,6 +108,7 @@ export interface HeroCarouselData {
   eyebrow: string;
   headline: string;
   subheadline: string;
+  scrollCueLabel: string;
   actions: CtaAction[];
   prevLabel: string;
   nextLabel: string;

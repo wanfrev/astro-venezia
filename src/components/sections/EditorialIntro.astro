@@ -2,6 +2,7 @@
 import Container from '@components/ui/Container.astro';
 import Heading from '@components/ui/Heading.astro';
 import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
+import ScrollConnector from '@components/ui/ScrollConnector.astro';
 import Section from '@components/ui/Section.astro';
 import type { EditorialIntroData } from '@data/types';
 
@@ -12,8 +13,10 @@ interface Props {
 const { data } = Astro.props;
 ---
 
-<Section surface="surface" spacing="lg" reveal>
+<Section surface="surface" spacing="md" reveal>
   <Container size="prose" class="text-center">
+    <ScrollConnector class="mb-6" />
+
     <Heading as="p" variant="eyebrow" align="center" class="text-brand-primary">
       {data.uppercaseSubtitle}
     </Heading>
@@ -50,5 +53,7 @@ const { data } = Astro.props;
         </p>
       )
     }
+
+    <ScrollConnector class="mt-10" />
   </Container>
 </Section>

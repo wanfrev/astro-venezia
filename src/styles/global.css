@@ -451,6 +451,72 @@ dialog.site-modal[open] {
   animation: curtainLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Continuous Cinematic Flow — Seamless Section Blends & Scroll-Grown Connectors */
+.hero-bottom-blend {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(28 23 20 / 0.55) 45%,
+    var(--color-surface) 100%
+  );
+}
+
+.flow-surface-to-elevated {
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface) 0%,
+    var(--color-surface-elevated) 22%,
+    var(--color-surface-elevated) 78%,
+    var(--color-surface) 100%
+  );
+}
+
+.flow-surface-to-accent {
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface) 0%,
+    var(--color-surface-accent) 12%,
+    var(--color-surface-accent) 88%,
+    var(--color-surface-elevated) 100%
+  );
+}
+
+.flow-elevated-to-dark {
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-elevated) 0%,
+    var(--color-surface) 35%,
+    var(--color-surface-dark) 100%
+  );
+}
+
+@keyframes scrollCuePulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.scroll-cue-line {
+  animation: scrollCuePulse 2.4s ease-in-out infinite;
+}
+
+.scroll-thread {
+  transform-origin: top center;
+  transform: scaleY(0.15);
+  will-change: transform;
+}
+
+[data-scroll-drift],
+[data-scroll-scale],
+[data-hero-copy] {
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -468,8 +534,13 @@ dialog.site-modal[open] {
   .brand-logo-wrap:hover .brand-logo-shimmer-hover,
   .brand-logo-float,
   .logo-curtain-inner,
+  .scroll-cue-line,
   dialog.site-modal[open] {
     animation: none;
+  }
+
+  .scroll-thread {
+    transform: scaleY(1);
   }
 
   .logo-curtain {

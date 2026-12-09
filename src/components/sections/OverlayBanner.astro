@@ -28,7 +28,8 @@ const { data } = Astro.props;
   />
 
   <Container size="prose" class="relative z-10 py-section-lg text-center">
-    <ItalianAccentBar variant="compact" class="mb-6" />
+    <div data-scroll-drift="12">
+      <ItalianAccentBar variant="compact" class="mb-6" />
 
     <Heading as="h2" variant="script" align="center" class="text-ink-inverse">
       <span class="clip-reveal">
@@ -57,6 +58,7 @@ const { data } = Astro.props;
           </Button>
         ))
       }
+    </div>
     </div>
   </Container>
 </section>

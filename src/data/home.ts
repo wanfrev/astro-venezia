@@ -16,6 +16,7 @@ export const homeData: HomePageData = {
     headline: 'An Intimate Italian Table',
     subheadline:
       'Hand-rolled pasta, coastal seafood, and small-production Italian wines served in warm, unhurried hospitality.',
+    scrollCueLabel: 'Scroll to Explore',
     actions: [
       {
         label: 'Reserve a Table',

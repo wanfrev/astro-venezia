@@ -15,10 +15,17 @@ const isAccent = data.surface === 'accent';
 const mediaFirst = data.mediaPosition === 'left';
 ---
 
-<Section id={data.id} surface={isAccent ? 'accent' : 'elevated'} spacing="md" reveal>
+<Section
+  id={data.id}
+  surface={isAccent ? 'accent' : 'surface'}
+  spacing="lg"
+  reveal
+  class={isAccent ? 'flow-surface-to-accent' : 'flow-surface-to-elevated'}
+>
   <Container size="wide">
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <div
+        data-scroll-scale
         class:list={[
           'curtain-reveal group relative overflow-hidden rounded-sm border shadow-card lg:col-span-7',
           isAccent ? 'border-ink-inverse/20' : 'border-border',
@@ -38,6 +45,7 @@ const mediaFirst = data.mediaPosition === 'left';
       </div>
 
       <div
+        data-scroll-drift="14"
         class:list={[
           'lg:col-span-5',
           mediaFirst ? 'lg:order-2' : 'lg:order-1',

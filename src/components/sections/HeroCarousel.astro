@@ -18,6 +18,7 @@ const initialCounter = `01 / ${String(data.slides.length).padStart(2, '0')}`;
   aria-roledescription="carousel"
   aria-label={data.regionLabel}
   data-hero-carousel
+  data-hero-stage
   data-pause-label={data.pauseLabel}
   data-play-label={data.playLabel}
   class="relative w-full overflow-hidden bg-surface-dark text-ink-inverse"
@@ -50,11 +51,11 @@ const initialCounter = `01 / ${String(data.slides.length).padStart(2, '0')}`;
 
     <div
       aria-hidden="true"
-      class="absolute inset-0 z-20 bg-gradient-to-t from-surface-dark/90 via-surface-dark/45 to-surface-dark/25"
+      class="absolute inset-0 z-20 bg-gradient-to-t from-surface-dark/92 via-surface-dark/45 to-surface-dark/25"
     />
 
-    <Container size="wide" class="relative z-30 pb-10 pt-24 sm:pb-14">
-      <div class="max-w-2xl">
+    <Container size="wide" class="relative z-30 pb-16 pt-24 sm:pb-24">
+      <div data-hero-copy class="max-w-2xl">
         <div class="hero-cascade-1 mb-5">
           <BrandLogo size="hero" surface="dark" shimmer="auto" floating eager />
         </div>
@@ -96,7 +97,16 @@ const initialCounter = `01 / ${String(data.slides.length).padStart(2, '0')}`;
         nextLabel={data.nextLabel}
         pauseLabel={data.pauseLabel}
       />
+
+      <div class="mt-8 flex flex-col items-center gap-2 text-ink-inverse/75">
+        <span class="font-sans text-xs font-medium uppercase tracking-widest">
+          {data.scrollCueLabel}
+        </span>
+        <span aria-hidden="true" class="scroll-cue-line block h-7 w-px bg-brand-crimson" />
+      </div>
     </Container>
+
+    <div aria-hidden="true" class="hero-bottom-blend pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 sm:h-28" />
   </div>
 </section>
 
