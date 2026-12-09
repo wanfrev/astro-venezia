@@ -1,4 +1,5 @@
 ---
+import BrandLogo from '@components/ui/BrandLogo.astro';
 import Button from '@components/ui/Button.astro';
 import type { CtaAction, NavItem } from '@data/types';
 
@@ -15,16 +16,17 @@ const { items, cta, closeLabel, navLabel } = Astro.props;
 <dialog
   id="mobile-menu-dialog"
   aria-label={navLabel}
-  class="site-modal m-0 ml-auto h-dvh max-h-dvh w-full max-w-sm border-l border-border bg-surface p-0 text-ink shadow-modal"
+  class="site-modal m-0 ml-auto h-dvh max-h-dvh w-full max-w-sm border-l border-ink-inverse/15 bg-surface-dark p-0 text-ink-inverse shadow-modal"
 >
   <div class="flex h-full flex-col justify-between p-6">
     <div>
-      <div class="flex items-center justify-end border-b border-border pb-4">
+      <div class="flex items-center justify-between border-b border-ink-inverse/15 pb-4">
+        <BrandLogo size="sm" surface="dark" shimmer="auto" />
         <button
           type="button"
           data-mobile-menu-close
           aria-label={closeLabel}
-          class="inline-flex h-10 w-10 items-center justify-center border border-border text-2xl leading-none text-ink cursor-pointer"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-ink-inverse/25 text-2xl leading-none text-ink-inverse cursor-pointer"
         >
           &times;
         </button>
@@ -34,10 +36,10 @@ const { items, cta, closeLabel, navLabel } = Astro.props;
         <ul class="flex flex-col gap-4">
           {
             items.map((item) => (
-              <li class="border-b border-border pb-3">
+              <li class="border-b border-ink-inverse/12 pb-3">
                 {item.children ? (
                   <div>
-                    <span class="block font-sans text-xs font-semibold uppercase tracking-widest text-ink-muted">
+                    <span class="block font-sans text-xs font-semibold uppercase tracking-widest text-brand-crimson">
                       {item.label}
                     </span>
                     <ul class="mt-2 flex flex-col gap-2 pl-3">
@@ -45,7 +47,7 @@ const { items, cta, closeLabel, navLabel } = Astro.props;
                         <li>
                           <a
                             href={child.href}
-                            class="block font-sans text-sm uppercase tracking-wider text-ink hover:text-brand-primary"
+                            class="block font-sans text-sm uppercase tracking-wider text-ink-inverse/90 hover:text-brand-crimson"
                           >
                             {child.label}
                           </a>
@@ -56,7 +58,7 @@ const { items, cta, closeLabel, navLabel } = Astro.props;
                 ) : (
                   <a
                     href={item.href}
-                    class="block font-sans text-sm font-medium uppercase tracking-widest text-ink hover:text-brand-primary"
+                    class="block font-sans text-sm font-medium uppercase tracking-widest text-ink-inverse/90 hover:text-brand-crimson"
                   >
                     {item.label}
                   </a>

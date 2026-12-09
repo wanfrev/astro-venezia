@@ -26,7 +26,7 @@ const isActive = (href?: string) => {
               <button
                 type="button"
                 aria-haspopup="true"
-                class="nav-link-editorial inline-flex items-center gap-1 py-2 font-sans text-xs font-medium uppercase tracking-widest text-ink transition-colors hover:text-brand-primary cursor-pointer"
+                class="nav-link-editorial inline-flex items-center gap-1 py-2 font-sans text-xs font-medium uppercase tracking-widest text-ink-inverse/90 transition-colors hover:text-brand-crimson cursor-pointer"
               >
                 <span>{item.label}</span>
                 <svg class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -37,14 +37,14 @@ const isActive = (href?: string) => {
                   />
                 </svg>
               </button>
-              <ul class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 absolute left-0 top-full min-w-52 rounded-sm border border-border bg-surface py-2 shadow-card transition-all duration-200 z-30">
+              <ul class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 absolute left-0 top-full min-w-52 rounded-sm border border-ink-inverse/15 bg-surface-dark py-2 shadow-modal transition-all duration-200 z-30">
                 {item.children.map((child) => (
                   <li>
                     <a
                       href={child.href}
                       target={child.external ? '_blank' : undefined}
                       rel={child.external ? 'noopener noreferrer' : undefined}
-                      class="block px-4 py-2 font-sans text-xs font-medium uppercase tracking-widest text-ink hover:bg-surface-elevated hover:text-brand-primary transition-colors"
+                      class="block px-4 py-2 font-sans text-xs font-medium uppercase tracking-widest text-ink-inverse/90 hover:bg-ink-inverse/10 hover:text-brand-crimson transition-colors"
                     >
                       {child.label}
                     </a>
@@ -60,7 +60,7 @@ const isActive = (href?: string) => {
               aria-current={isActive(item.href) ? 'page' : undefined}
               class:list={[
                 'nav-link-editorial inline-block py-2 font-sans text-xs font-medium uppercase tracking-widest transition-colors',
-                isActive(item.href) ? 'text-brand-primary' : 'text-ink hover:text-brand-primary',
+                isActive(item.href) ? 'text-brand-crimson' : 'text-ink-inverse/90 hover:text-brand-crimson',
               ]}
             >
               {item.label}

@@ -36,8 +36,8 @@ export function initSiteMotion(): void {
         if (header) {
           const scrolled = window.scrollY > 24;
           header.classList.toggle('shadow-header', scrolled);
-          header.classList.toggle('bg-surface/92', scrolled);
-          header.classList.toggle('bg-surface/98', !scrolled);
+          header.classList.toggle('bg-surface-dark/94', scrolled);
+          header.classList.toggle('bg-surface-dark/98', !scrolled);
         }
 
         const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');

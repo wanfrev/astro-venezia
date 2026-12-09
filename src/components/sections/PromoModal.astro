@@ -29,12 +29,12 @@ const { data, brandName, brandSubtitle, closeLabel } = Astro.props;
       <div data-promo-root data-storage-key={data.storageKey}>
         <ItalianAccentBar variant="compact" />
 
-        <div class="mt-5 flex justify-center">
-          <BrandLogo alt={`${brandName} ${brandSubtitle}`} size="md" surface="light" shimmer="auto" />
+        <div class="mt-5 rounded-sm bg-surface-dark px-6 py-4 flex flex-col items-center">
+          <BrandLogo alt={`${brandName} ${brandSubtitle}`} size="md" surface="dark" shimmer="auto" />
+          <p class="mt-2 font-sans text-xs uppercase tracking-widest text-brand-crimson">
+            {brandSubtitle}
+          </p>
         </div>
-        <p class="mt-2 font-sans text-xs uppercase tracking-widest text-ink-muted">
-          {brandSubtitle}
-        </p>
 
         <Heading as="p" variant="eyebrow" align="center" class="mt-5 text-brand-primary">
           {data.eyebrow}
