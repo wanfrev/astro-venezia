@@ -20,7 +20,7 @@ const hasEmbedHtml =
 
 {
   yelp.reviews.enabled && (
-    <Section id="reviews" surface="surface" spacing="md" reveal class="flow-surface-to-elevated">
+    <Section id="reviews" surface="surface" spacing="md" reveal>
       <Container size="site">
         <div class="text-center">
           <Badge variant="yelp">{yelp.ratingSummary.label}</Badge>
@@ -55,7 +55,7 @@ const hasEmbedHtml =
         ) : (
           <div class="reveal-stagger mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {yelp.reviews.fallbackReviews.map((review) => (
-              <Card surface="surface" class="flex flex-col justify-between">
+              <Card surface="elevated" class="flex flex-col justify-between">
                 <div>
                   <StarRating
                     rating={review.rating}

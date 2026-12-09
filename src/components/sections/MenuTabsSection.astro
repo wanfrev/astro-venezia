@@ -69,9 +69,13 @@ const { mediaMap, initialDish } = await resolveMenuMedia(data);
                 {tab.subtitle && <p class="mb-8 font-serif text-lg italic text-ink-muted">{tab.subtitle}</p>}
                 <div class="space-y-10">
                   {tab.categories.map((category, catIdx) => (
-                    <div data-menu-category>
+                    <div data-menu-category class="revealable">
                       <div class="border-b border-border pb-3">
-                        <Heading as="h2" variant="display" class="text-brand-primary">{category.title}</Heading>
+                        <Heading as="h2" variant="display" class="text-brand-primary">
+                          <span class="clip-reveal">
+                            <span class="clip-reveal-inner">{category.title}</span>
+                          </span>
+                        </Heading>
                         {category.note && <p class="mt-1 font-serif text-base italic text-ink-muted">{category.note}</p>}
                       </div>
                       <ul class="mt-4 space-y-2">

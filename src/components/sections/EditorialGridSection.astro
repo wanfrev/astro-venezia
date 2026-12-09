@@ -3,6 +3,7 @@ import Button from '@components/ui/Button.astro';
 import Card from '@components/ui/Card.astro';
 import Container from '@components/ui/Container.astro';
 import Heading from '@components/ui/Heading.astro';
+import ScrollConnector from '@components/ui/ScrollConnector.astro';
 import Section from '@components/ui/Section.astro';
 import type { EditorialGridData } from '@data/types';
 
@@ -12,17 +13,19 @@ interface Props {
 
 const { data } = Astro.props;
 const gridCols = data.columns === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
-const cardSurface = data.surface === 'elevated' ? 'surface' : 'elevated';
 ---
 
-<Section id={data.id} surface={data.surface ?? 'surface'} spacing="md" reveal>
+<Section id={data.id} surface="surface" spacing="md" reveal>
   <Container size="site">
     {
       (data.heading || data.subheading) && (
         <div class="mx-auto mb-10 max-w-prose text-center">
+          <ScrollConnector class="mb-5" />
           {data.heading && (
             <Heading as="h2" variant="display" align="center" class="text-ink">
-              {data.heading}
+              <span class="clip-reveal">
+                <span class="clip-reveal-inner">{data.heading}</span>
+              </span>
             </Heading>
           )}
           {data.subheading && (
@@ -32,10 +35,10 @@ const cardSurface = data.surface === 'elevated' ? 'surface' : 'elevated';
       )
     }
 
-    <div class:list={['reveal-stagger grid grid-cols-1 gap-6', gridCols]}>
+    <div data-scroll-scale class:list={['reveal-stagger grid grid-cols-1 gap-6', gridCols]}>
       {
         data.items.map((item) => (
-          <Card surface={cardSurface} class="flex flex-col justify-between">
+          <Card surface="elevated" class="flex flex-col justify-between">
             <div>
               {item.eyebrow && (
                 <Heading as="p" variant="eyebrow" class="text-brand-secondary">

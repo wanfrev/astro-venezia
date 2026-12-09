@@ -5,6 +5,7 @@ import Button from '@components/ui/Button.astro';
 import Card from '@components/ui/Card.astro';
 import Container from '@components/ui/Container.astro';
 import Heading from '@components/ui/Heading.astro';
+import ScrollConnector from '@components/ui/ScrollConnector.astro';
 import Section from '@components/ui/Section.astro';
 import type { EventsPageData } from '@data/types';
 
@@ -25,7 +26,7 @@ const sortedEvents = [...events].sort((a, b) => a.data.order - b.data.order);
           {data.emptyMessage}
         </p>
       ) : (
-        <div class="reveal-stagger grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div data-scroll-scale class="reveal-stagger grid grid-cols-1 gap-6 md:grid-cols-3">
           {sortedEvents.map((entry) => (
             <Card surface="elevated" class="flex flex-col justify-between">
               <div>
@@ -66,10 +67,13 @@ const sortedEvents = [...events].sort((a, b) => a.data.order - b.data.order);
   </Container>
 </Section>
 
-<Section surface="elevated" spacing="sm" class="border-t border-border">
+<Section surface="surface" spacing="sm" reveal>
   <Container size="prose" class="text-center">
+    <ScrollConnector class="mb-6" />
     <Heading as="h2" variant="section" align="center" class="text-ink">
-      {data.privateEventsCta.heading}
+      <span class="clip-reveal">
+        <span class="clip-reveal-inner">{data.privateEventsCta.heading}</span>
+      </span>
     </Heading>
     <p class="mt-3 text-lg text-ink-muted">{data.privateEventsCta.description}</p>
     <div class="mt-6 flex justify-center">

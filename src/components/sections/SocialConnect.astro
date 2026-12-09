@@ -1,6 +1,7 @@
 ---
 import Container from '@components/ui/Container.astro';
 import Heading from '@components/ui/Heading.astro';
+import ScrollConnector from '@components/ui/ScrollConnector.astro';
 import Section from '@components/ui/Section.astro';
 import SocialIcons from '@components/ui/SocialIcons.astro';
 import type { SocialConnectData, SocialLink } from '@data/types';
@@ -16,8 +17,12 @@ const { data, socials, ariaLabel } = Astro.props;
 
 <Section surface="surface" spacing="sm" reveal>
   <Container size="prose" class="text-center">
+    <ScrollConnector class="mb-6" />
+
     <Heading as="h2" variant="display" align="center" class="text-ink">
-      {data.heading}
+      <span class="clip-reveal">
+        <span class="clip-reveal-inner">{data.heading}</span>
+      </span>
     </Heading>
 
     <div class="mt-6 flex justify-center">

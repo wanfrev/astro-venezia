@@ -15,6 +15,7 @@ const { data } = Astro.props;
   <Container size="site">
     <div
       aria-label={data.ariaLabel}
+      data-scroll-scale
       class="reveal-stagger grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
     >
       {data.items.map((award) => <AwardBadge award={award} />)}

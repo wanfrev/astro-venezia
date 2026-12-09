@@ -132,6 +132,7 @@ export function initMenuTabs(): void {
             }
           });
           category.classList.toggle('hidden', visibleInCat === 0);
+          if (visibleInCat > 0) category.classList.add('revealed');
           visibleTotal += visibleInCat;
         });
 

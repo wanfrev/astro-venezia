@@ -252,6 +252,15 @@ dialog.site-modal[open] {
 }
 
 /* Hand-drawn SVG brushstroke underline */
+@keyframes strokeDraw {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .editorial-stroke-path {
   stroke-dasharray: 240;
   stroke-dashoffset: 240;
@@ -260,6 +269,11 @@ dialog.site-modal[open] {
 
 .revealed .editorial-stroke-path {
   stroke-dashoffset: 0;
+}
+
+.editorial-stroke-immediate {
+  stroke-dasharray: 240;
+  animation: strokeDraw 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
 }
 
 /* Scroll-scrubbed manifesto highlight */
@@ -451,45 +465,7 @@ dialog.site-modal[open] {
   animation: curtainLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Continuous Cinematic Flow — Seamless Section Blends & Scroll-Grown Connectors */
-.hero-bottom-blend {
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgb(28 23 20 / 0.55) 45%,
-    var(--color-surface) 100%
-  );
-}
-
-.flow-surface-to-elevated {
-  background: linear-gradient(
-    to bottom,
-    var(--color-surface) 0%,
-    var(--color-surface-elevated) 22%,
-    var(--color-surface-elevated) 78%,
-    var(--color-surface) 100%
-  );
-}
-
-.flow-surface-to-accent {
-  background: linear-gradient(
-    to bottom,
-    var(--color-surface) 0%,
-    var(--color-surface-accent) 12%,
-    var(--color-surface-accent) 88%,
-    var(--color-surface-elevated) 100%
-  );
-}
-
-.flow-elevated-to-dark {
-  background: linear-gradient(
-    to bottom,
-    var(--color-surface-elevated) 0%,
-    var(--color-surface) 35%,
-    var(--color-surface-dark) 100%
-  );
-}
-
+/* Continuous Cinematic Flow — Scroll Cue & Scroll-Grown Connectors */
 @keyframes scrollCuePulse {
   0%, 100% {
     transform: translateY(0);
@@ -529,6 +505,7 @@ dialog.site-modal[open] {
   .hero-cascade-4,
   .editorial-marquee-track,
   .clip-reveal-immediate .clip-reveal-inner,
+  .editorial-stroke-immediate,
   .hero-progress-fill,
   .brand-logo-shimmer-auto,
   .brand-logo-wrap:hover .brand-logo-shimmer-hover,

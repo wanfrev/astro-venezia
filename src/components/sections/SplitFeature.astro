@@ -15,15 +15,15 @@ const isAccent = data.surface === 'accent';
 const mediaFirst = data.mediaPosition === 'left';
 ---
 
-<Section
-  id={data.id}
-  surface={isAccent ? 'accent' : 'surface'}
-  spacing="lg"
-  reveal
-  class={isAccent ? 'flow-surface-to-accent' : 'flow-surface-to-elevated'}
->
+<Section id={data.id} surface="surface" spacing="md" reveal>
   <Container size="wide">
-    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+    <div
+      class:list={[
+        'grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14',
+        isAccent &&
+          'rounded-sm bg-surface-accent p-6 text-ink-inverse shadow-card sm:p-10 lg:p-14',
+      ]}
+    >
       <div
         data-scroll-scale
         class:list={[

@@ -4,6 +4,7 @@ import Button from '@components/ui/Button.astro';
 import Container from '@components/ui/Container.astro';
 import Heading from '@components/ui/Heading.astro';
 import ItalianAccentBar from '@components/ui/ItalianAccentBar.astro';
+import Section from '@components/ui/Section.astro';
 import type { OverlayBannerData } from '@data/types';
 
 interface Props {
@@ -13,52 +14,57 @@ interface Props {
 const { data } = Astro.props;
 ---
 
-<section class="group revealable relative w-full overflow-hidden bg-surface-dark text-ink-inverse">
-  <Image
-    src={data.image}
-    alt={data.imageAlt}
-    widths={[768, 1280, 1920]}
-    sizes="100vw"
-    data-parallax="22"
-    class="absolute inset-0 h-full w-full object-cover object-center will-change-transform transition-transform duration-1000 ease-out group-hover:scale-105"
-  />
-  <div
-    aria-hidden="true"
-    class="absolute inset-0 bg-gradient-to-b from-surface-dark/70 via-surface-dark/65 to-surface-dark/80"
-  />
+<Section surface="surface" spacing="md" reveal>
+  <Container size="wide">
+    <div
+      data-scroll-scale
+      class="group relative overflow-hidden rounded-sm bg-surface-dark text-ink-inverse shadow-card"
+    >
+      <Image
+        src={data.image}
+        alt={data.imageAlt}
+        widths={[768, 1280, 1920]}
+        sizes="(min-width: 1280px) 1440px, 100vw"
+        data-parallax="22"
+        class="absolute inset-0 h-full w-full object-cover object-center will-change-transform transition-transform duration-1000 ease-out group-hover:scale-105"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-b from-surface-dark/70 via-surface-dark/65 to-surface-dark/80"
+      />
 
-  <Container size="prose" class="relative z-10 py-section-lg text-center">
-    <div data-scroll-drift="12">
-      <ItalianAccentBar variant="compact" class="mb-6" />
+      <div data-scroll-drift="12" class="relative z-10 mx-auto max-w-prose px-6 py-section-lg text-center">
+        <ItalianAccentBar variant="compact" class="mb-6" />
 
-    <Heading as="h2" variant="script" align="center" class="text-ink-inverse">
-      <span class="clip-reveal">
-        <span class="clip-reveal-inner">{data.heading}</span>
-      </span>
-    </Heading>
+        <Heading as="h2" variant="script" align="center" class="text-ink-inverse">
+          <span class="clip-reveal">
+            <span class="clip-reveal-inner">{data.heading}</span>
+          </span>
+        </Heading>
 
-    {
-      data.description && (
-        <p class="mt-4 text-lg leading-relaxed text-ink-inverse/90">
-          {data.description}
-        </p>
-      )
-    }
+        {
+          data.description && (
+            <p class="mt-4 text-lg leading-relaxed text-ink-inverse/90">
+              {data.description}
+            </p>
+          )
+        }
 
-    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-      {
-        data.actions.map((action) => (
-          <Button
-            href={action.href}
-            external={action.external}
-            modalTarget={action.modalTarget}
-            variant={action.variant ?? 'inverse'}
-          >
-            {action.label}
-          </Button>
-        ))
-      }
-    </div>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          {
+            data.actions.map((action) => (
+              <Button
+                href={action.href}
+                external={action.external}
+                modalTarget={action.modalTarget}
+                variant={action.variant ?? 'inverse'}
+              >
+                {action.label}
+              </Button>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </Container>
-</section>
+</Section>
